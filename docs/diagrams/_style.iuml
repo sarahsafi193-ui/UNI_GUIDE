@@ -1,0 +1,43 @@
+' Shared look for all UNI_GUIDE PlantUML diagrams (colors from docs/13-design-system.md)
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam ArrowColor #004470
+skinparam TitleFontSize 18
+skinparam TitleFontColor #002B4A
+skinparam usecase {
+  BackgroundColor #DCE8F3
+  BorderColor #004470
+  FontColor #002B4A
+}
+skinparam usecase<<future>> {
+  BackgroundColor #F4F7FA
+  BorderColor #8A9BAD
+  FontColor #5A6B7D
+}
+skinparam actor<<future>> {
+  BackgroundColor #F4F7FA
+  BorderColor #8A9BAD
+  FontColor #5A6B7D
+}
+skinparam actor<<system>> {
+  BackgroundColor #FFF4E0
+  BorderColor #F5A623
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #004470
+  FontColor #004470
+}
+skinparam note {
+  BackgroundColor #FFFBF2
+  BorderColor #F5A623
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #004470
+  HeaderBackgroundColor #DCE8F3
+  ArrowColor #004470
+}
+skinparam classAttributeIconSize 0

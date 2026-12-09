@@ -1,0 +1,134 @@
+[
+  {
+    "id": "doc_001",
+    "employeeId": "EMP-1001",
+    "fullName": "سامر الحلبي",
+    "departmentId": "dep_se",
+    "academicTitle": "professor",
+    "email": "doctor01@uni-guide.example",
+    "phone": "0945988000",
+    "photoUrl": null,
+    "courseIds": [
+      "crs_se101",
+      "crs_se201",
+      "crs_se301",
+      "crs_se401"
+    ]
+  },
+  {
+    "id": "doc_002",
+    "employeeId": "EMP-1002",
+    "fullName": "رنا الخطيب",
+    "departmentId": "dep_se",
+    "academicTitle": "associateProfessor",
+    "email": "doctor02@uni-guide.example",
+    "phone": "0972880483",
+    "photoUrl": null,
+    "courseIds": [
+      "crs_se102",
+      "crs_se202",
+      "crs_se302",
+      "crs_se402"
+    ]
+  },
+  {
+    "id": "doc_003",
+    "employeeId": "EMP-1003",
+    "fullName": "محمد العلي",
+    "departmentId": "dep_se",
+    "academicTitle": "lecturer",
+    "email": "doctor03@uni-guide.example",
+    "phone": "0997446522",
+    "photoUrl": null,
+    "courseIds": [
+      "crs_se103",
+      "crs_se203",
+      "crs_se303",
+      "crs_se403"
+    ]
+  },
+  {
+    "id": "doc_004",
+    "employeeId": "EMP-1004",
+    "fullName": "لينا الأحمد",
+    "departmentId": "dep_ai",
+    "academicTitle": "professor",
+    "email": "doctor04@uni-guide.example",
+    "phone": "0998695681",
+    "photoUrl": null,
+    "courseIds": [
+      "crs_ai101",
+      "crs_ai201",
+      "crs_ai301",
+      "crs_ai401"
+    ]
+  },
+  {
+    "id": "doc_005",
+    "employeeId": "EMP-1005",
+    "fullName": "باسل حداد",
+    "departmentId": "dep_ai",
+    "academicTitle": "associateProfessor",
+    "email": "doctor05@uni-guide.example",
+    "phone": "0943775684",
+    "photoUrl": null,
+    "courseIds": [
+      "crs_ai102",
+      "crs_ai202",
+      "crs_ai302",
+      "crs_ai402"
+    ]
+  },
+  {
+    "id": "doc_006",
+    "employeeId": "EMP-1006",
+    "fullName": "هبة السيد",
+    "departmentId": "dep_ai",
+    "academicTitle": "lecturer",
+    "email": "doctor06@uni-guide.example",
+    "phone": "0959968745",
+    "photoUrl": null,
+    "courseIds": [
+      "crs_ai103",
+      "crs_ai203",
+      "crs_ai303",
+      "crs_ai403"
+    ]
+  },
+  {
+    "id": "doc_007",
+    "employeeId": "EMP-1007",
+    "fullName": "عمر النجار",
+    "departmentId": "dep_ne",
+    "academicTitle": "associateProfessor",
+    "email": "doctor07@uni-guide.example",
+    "phone": "0986453983",
+    "photoUrl": null,
+    "courseIds": [
+      "crs_ne101",
+      "crs_ne103",
+      "crs_ne202",
+      "crs_ne301",
+      "crs_ne303",
+      "crs_ne402"
+    ]
+  },
+  {
+    "id": "doc_008",
+    "employeeId": "EMP-1008",
+    "fullName": "ميساء يوسف",
+    "departmentId": "dep_ne",
+    "academicTitle": "lecturer",
+    "email": "doctor08@uni-guide.example",
+    "phone": "0995888073",
+    "photoUrl": null,
+    "courseIds": [
+      "crs_ne102",
+      "crs_ne201",
+      "crs_ne203",
+      "crs_ne302",
+      "crs_ne401",
+      "crs_ne403"
+    ]
+  }
+]

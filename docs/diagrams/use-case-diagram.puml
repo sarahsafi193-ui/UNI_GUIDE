@@ -1,0 +1,145 @@
+@startuml use-case-diagram
+' UNI_GUIDE — Use Case Diagram (overview)
+' Source: docs/03-user-roles-and-permissions.md, docs/04-user-stories.md
+' Per-actor detail: use-case-student.puml, use-case-doctor.puml,
+'                   use-case-teaching-assistant.puml, use-case-admin.puml
+
+title UNI_GUIDE — Use Case Diagram (Overview)
+
+left to right direction
+!include _style.iuml
+
+' ---------- Actors ----------
+actor "Student" as Student
+actor "Staff Member\n(abstract)" as Staff
+actor "Doctor" as Doctor
+actor "Teaching Assistant" as TA
+actor "Admin\n(future)" as Admin <<future>> #F4F7FA;line:8A9BAD;line.dashed
+actor "Notification\nService" as Notif <<system>>
+actor "Scheduler\n(clock)" as Clock <<system>>
+
+Staff <|-- Doctor
+Staff <|-- TA
+
+rectangle "UNI_GUIDE — دليل كلية الهندسة الكهربائية والإلكترونية" {
+
+  usecase "Log In" as UC_Login
+
+  package "One-Window Requests" {
+    usecase "Submit Request" as UC_Submit
+    usecase "Submit Make-up\nSession Request" as UC_Makeup
+    usecase "Submit Practical\nRetake Request" as UC_Retake
+    usecase "Check Eligibility\n(type settings)" as UC_Elig
+    usecase "Attach File" as UC_Attach
+    usecase "Track Request Status" as UC_Track
+    usecase "Process Request\n(review / approve / reject)" as UC_Process
+  }
+
+  package "Attendance" {
+    usecase "Open Attendance Session\n& Generate QR" as UC_Open
+    usecase "Open Lecture Session\n(course)" as UC_OpenLec
+    usecase "Open Practical Session\n(section)" as UC_OpenPrac
+    usecase "Scan QR to Check In" as UC_Scan
+    usecase "Validate QR\n(expiry, nonce, roster, duplicate)" as UC_Validate
+    usecase "Edit Attendance Manually" as UC_Manual
+    usecase "View Attendance Reports" as UC_Reports
+    usecase "View Absence Rate" as UC_Absence
+  }
+
+  package "Grades" {
+    usecase "Enter Grades" as UC_Enter
+    usecase "Enter Practical Grades\n(section)" as UC_EnterPrac
+    usecase "Enter Theory Grades" as UC_EnterTheory
+    usecase "Import Grades from File\n(CSV / Excel)" as UC_Import
+    usecase "Submit Practical Grades\nfor Approval" as UC_SubmitPrac
+    usecase "Approve / Return\nPractical Grades" as UC_Approve
+    usecase "Publish Grades" as UC_Publish
+    usecase "View Grades" as UC_ViewGrades
+    usecase "Send Grading\nDeadline Reminders" as UC_Remind
+    usecase "Set Grading Deadline" as UC_Deadline <<future>> #F4F7FA;line:8A9BAD;line.dashed
+  }
+
+  package "Practical Sections" {
+    usecase "Transfer Student\nBetween Sections" as UC_Transfer
+  }
+
+  usecase "Send Notification" as UC_Notify
+}
+
+' ---------- Actor associations ----------
+Student --> UC_Login
+Student --> UC_Submit
+Student --> UC_Track
+Student --> UC_Scan
+Student --> UC_Absence
+Student --> UC_ViewGrades
+
+Staff --> UC_Login
+Staff --> UC_OpenPrac
+Staff --> UC_Manual
+Staff --> UC_Reports
+Staff --> UC_EnterPrac
+
+Doctor --> UC_OpenLec
+Doctor --> UC_EnterTheory
+Doctor --> UC_Approve
+Doctor --> UC_Publish
+Doctor --> UC_Transfer : MVP
+
+TA --> UC_SubmitPrac
+
+Admin --> UC_Login
+Admin --> UC_Process
+Admin --> UC_Transfer
+Admin --> UC_Deadline
+
+Clock --> UC_Remind
+UC_Notify --> Notif
+
+' ---------- Generalization between use cases ----------
+UC_Submit <|-- UC_Makeup
+UC_Submit <|-- UC_Retake
+UC_Open <|-- UC_OpenLec
+UC_Open <|-- UC_OpenPrac
+UC_Enter <|-- UC_EnterPrac
+UC_Enter <|-- UC_EnterTheory
+
+' ---------- include / extend ----------
+UC_Submit ..> UC_Elig : <<include>>
+UC_Attach .> UC_Submit : <<extend>>
+UC_Scan ..> UC_Validate : <<include>>
+UC_Import .> UC_Enter : <<extend>>
+UC_Process ..> UC_Notify : <<include>>
+UC_Publish ..> UC_Notify : <<include>>
+UC_SubmitPrac ..> UC_Notify : <<include>>
+UC_Approve ..> UC_Notify : <<include>>
+UC_Transfer ..> UC_Notify : <<include>>
+UC_Remind ..> UC_Notify : <<include>>
+
+' ---------- Notes ----------
+note bottom of TA
+  Conducts practical sessions of
+  own sections only (permission rule,
+  not schema — DEC-12)
+end note
+
+note bottom of Admin
+  Future role. In the MVP:
+  • Process Request → "Mock Admin" screen
+  • Transfer Student → course Doctor
+  • Grading deadline → default in AppConfig
+end note
+
+note right of UC_Publish
+  Excludes practical marks
+  that are not yet approved
+end note
+
+legend right
+  |= Element |= Meaning |
+  | <back:#DCE8F3> blue use case </back> | MVP |
+  | <back:#F4F7FA> grey dashed </back> | future (Admin) |
+  | <back:#FFF4E0> orange actor </back> | system actor |
+  | Staff Member | abstract: Doctor + Teaching Assistant |
+endlegend
+@enduml

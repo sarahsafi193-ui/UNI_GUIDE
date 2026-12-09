@@ -1,0 +1,20 @@
+[
+  {
+    "id": "dep_se",
+    "code": "SE",
+    "nameAr": "هندسة البرمجيات ونظم المعلومات",
+    "nameEn": "Software Engineering & Information Systems"
+  },
+  {
+    "id": "dep_ai",
+    "code": "AI",
+    "nameAr": "الذكاء الصنعي",
+    "nameEn": "Artificial Intelligence"
+  },
+  {
+    "id": "dep_ne",
+    "code": "NE",
+    "nameAr": "الشبكات والنظم الحاسوبية",
+    "nameEn": "Computer Networks & Systems"
+  }
+]

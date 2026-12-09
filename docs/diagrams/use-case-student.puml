@@ -1,0 +1,64 @@
+@startuml use-case-student
+' Source: 03 §3, 04 Epics 1–5 (US-01, US-03, US-04, US-10..14, US-16, US-22, US-24, US-43)
+title UNI_GUIDE — Use Cases: Student
+left to right direction
+!include _style.iuml
+
+actor "Student" as S
+actor "Notification\nService" as N <<system>>
+
+rectangle "UNI_GUIDE" {
+  usecase "Log In\n(university ID)" as Login
+  usecase "View Profile, Courses\n& Practical Section" as Profile
+
+  package "One-Window Requests" {
+    usecase "Submit Request" as Submit
+    usecase "Submit Make-up\nSession Request" as Makeup
+    usecase "Submit Practical\nRetake Request" as Retake
+    usecase "Select Missed Practical Session\n(within 14 days, own section at that date)" as PickSession
+    usecase "Select Eligible Enrollment\n(course + term)" as PickEnr
+    usecase "Check Eligibility\n(type settings)" as Elig
+    usecase "Attach File" as Attach
+    usecase "Track Request Status\n(timeline)" as Track
+    usecase "Cancel Request\n(Q-02 pending)" as Cancel
+  }
+
+  package "Attendance" {
+    usecase "Scan QR to Check In" as Scan
+    usecase "Validate QR\n(open, not expired, current nonce,\nin roster, not duplicate)" as Validate
+    usecase "View Attendance History" as History
+    usecase "View Absence Rate\n(per course, warning at limit)" as Absence
+  }
+
+  package "Grades" {
+    usecase "View Published Grades\n(by year & term)" as Grades
+  }
+
+  usecase "Receive Notifications" as Notifs
+}
+
+S --> Login
+S --> Profile
+S --> Submit
+S --> Track
+S --> Scan
+S --> History
+S --> Absence
+S --> Grades
+S --> Notifs
+Notifs <-- N
+
+Submit <|-- Makeup
+Submit <|-- Retake
+Makeup ..> PickSession : <<include>>
+Retake ..> PickEnr : <<include>>
+Submit ..> Elig : <<include>>
+Attach .> Submit : <<extend>>
+Cancel .> Track : <<extend>>\n[status = submitted]
+Scan ..> Validate : <<include>>
+
+note right of Grades
+  Only grades with status = published;
+  drafts are never visible (FR-47)
+end note
+@enduml

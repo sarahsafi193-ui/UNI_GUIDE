@@ -1,0 +1,237 @@
+---
+title: UNI_GUIDE — Entity Relationship Diagram
+---
+erDiagram
+    %% Source of truth: docs/05-data-model.md · PlantUML twin: erd.puml
+    %% Solid line = physical FK · dashed line = logical reference via JSON payload
+
+    Department ||--o{ Student : has
+    Department ||--o{ Doctor : has
+    Department ||--o{ TeachingAssistant : has
+    Department ||--o{ Course : offers
+    Doctor ||--o{ Course : "responsible for"
+    Course ||--o{ PracticalSection : "divided into (per term)"
+    TeachingAssistant |o--o{ PracticalSection : teaches
+
+    Student ||--o{ Enrollment : enrolls
+    Course ||--o{ Enrollment : "is taken in"
+    PracticalSection |o--o{ Enrollment : "current section"
+
+    Enrollment ||--o{ SectionTransfer : "section history"
+    PracticalSection ||--o{ SectionTransfer : "from / to"
+
+    Enrollment ||--o| GradeEntry : "graded by"
+    PracticalSection |o--o{ GradeEntry : "practical sheet"
+    Doctor |o--o{ GradeEntry : "approves practical / enters theory"
+
+    Course ||--o{ AttendanceSession : "has sessions"
+    PracticalSection |o--o{ AttendanceSession : "practical sessions"
+    AttendanceSession ||--o{ AttendanceRecord : contains
+    Student ||--o{ AttendanceRecord : has
+    PracticalSection |o--o{ AttendanceRecord : "recorded in (snapshot)"
+
+    RequestType ||--o{ Request : defines
+    Student ||--o{ Request : submits
+    Course |o--o{ Request : concerns
+    Request ||--|{ RequestStatusChange : history
+    Request |o--o{ Attachment : has
+    AttendanceSession |o..o{ Request : "makeupSession (payload.sessionId)"
+    Enrollment |o..o{ Request : "practicalRetake (payload.enrollmentId)"
+
+    Department {
+        String id PK
+        String code UK
+        String nameAr
+        String nameEn
+    }
+    Student {
+        String id PK
+        String universityId UK
+        String fullName
+        String departmentId FK
+        int studyYear
+        String email "nullable"
+        String phone "nullable"
+        String photoUrl "nullable"
+        StudentStatus status "active | suspended | graduated"
+    }
+    Doctor {
+        String id PK
+        String employeeId UK "EMP-1xxx"
+        String fullName
+        String departmentId FK
+        AcademicTitle academicTitle
+        String email "nullable"
+        String phone "nullable"
+        String photoUrl "nullable"
+    }
+    TeachingAssistant {
+        String id PK
+        String employeeId UK "EMP-2xxx"
+        String fullName
+        String departmentId FK
+        TaPosition position "teachingAssistant | labSupervisor"
+        String email "nullable"
+        String phone "nullable"
+        String photoUrl "nullable"
+    }
+    Course {
+        String id PK
+        String code UK
+        String nameAr
+        String nameEn
+        String departmentId FK
+        int studyYear
+        int semester
+        int creditHours
+        bool hasPractical
+        int practicalMaxMark
+        int theoryMaxMark
+        String doctorId FK
+    }
+    PracticalSection {
+        String id PK
+        String courseId FK "UK with academicYear, semester, code"
+        String academicYear
+        int semester
+        String code
+        String nameAr
+        String nameEn
+        String teachingAssistantId FK "nullable = course doctor teaches it"
+        String location "nullable"
+        int capacity
+        Json schedule "nullable"
+    }
+    Enrollment {
+        String id PK
+        String studentId FK "UK with courseId, academicYear, semester"
+        String courseId FK
+        String academicYear
+        int semester
+        EnrollmentStatus status "active | completed | dropped"
+        String practicalSectionId FK "nullable, required if course has practical"
+    }
+    SectionTransfer {
+        String id PK
+        String enrollmentId FK
+        String studentId FK
+        String courseId FK
+        String academicYear
+        int semester
+        String fromSectionId FK
+        String toSectionId FK
+        String transferredById "doctor (MVP) or admin"
+        UserRole transferredByRole
+        DateTime transferredAt
+        String reason
+    }
+    GradeEntry {
+        String id PK
+        String enrollmentId FK, UK
+        String studentId FK
+        String courseId FK
+        String academicYear
+        int semester
+        String practicalSectionId FK "nullable"
+        int practicalMark "nullable"
+        int theoryMark "nullable"
+        int totalMark "nullable"
+        GradeResult result "nullable: pass | fail"
+        GradeStatus status "draft | published"
+        DateTime publishedAt "nullable"
+        DateTime updatedAt
+        String practicalEnteredById "nullable, doctor or TA"
+        UserRole practicalEnteredByRole "nullable"
+        PracticalApprovalStatus practicalApprovalStatus "nullable: draft | pendingApproval | approved | returned"
+        String practicalApprovedById FK "nullable, doctor"
+        DateTime practicalApprovedAt "nullable"
+        String practicalReviewNote "nullable"
+        String theoryEnteredById FK "nullable, doctor"
+    }
+    TermGradingDeadline {
+        String academicYear PK
+        int semester PK
+        DateTime approvalDeadline
+        DeadlineSource source "default | admin"
+        String setById "nullable"
+        DateTime setAt "nullable"
+    }
+    AttendanceSession {
+        String id PK
+        String courseId FK
+        String practicalSectionId FK "nullable, required for practical"
+        SessionType type "lecture | practical"
+        String title
+        String location
+        String academicYear
+        int semester
+        String conductorId "any staff member"
+        UserRole conductorRole "doctor | teachingAssistant"
+        DateTime startedAt
+        int qrValidityMinutes
+        String qrNonce
+        DateTime qrExpiresAt
+        DateTime closedAt "nullable"
+        SessionStatus status "open | closed | cancelled"
+    }
+    AttendanceRecord {
+        String id PK
+        String sessionId FK "UK with studentId"
+        String studentId FK
+        String practicalSectionId FK "nullable, snapshot"
+        AttendanceStatus status "present | absent"
+        AttendanceMethod method "qr | manual | system"
+        DateTime recordedAt
+        String recordedBy "nullable"
+        String note "nullable"
+    }
+    RequestType {
+        String key PK "makeupSession | practicalRetake"
+        bool enabled
+        RequestTarget target "session | enrollment | none"
+        int maxAttachments
+        bool attachmentRequired
+        Json settings
+        Json payloadSchema
+    }
+    Request {
+        String id PK
+        String referenceNumber UK "OW-YYYY-NNNNNN"
+        String type FK
+        String studentId FK
+        String courseId FK "nullable"
+        String reason
+        Json payload "type-specific fields"
+        RequestStatus status "submitted | underReview | approved | rejected | cancelled"
+        String decisionNote "nullable"
+        DateTime createdAt
+        DateTime updatedAt
+    }
+    RequestStatusChange {
+        String requestId PK, FK
+        int seq PK
+        RequestStatus status
+        DateTime at
+        String byUserId
+        UserRole byRole
+        String note "nullable"
+    }
+    Attachment {
+        String id PK
+        String requestId FK "nullable until linked"
+        String fileName
+        String mimeType
+        int sizeBytes
+        String url
+    }
+    Notification {
+        String id PK
+        String userId "student, doctor or TA"
+        NotificationType type
+        String title
+        String body
+        String refType "nullable"
+        String refId "nullable"
+        bool isRead
+        DateTime createdAt
+    }

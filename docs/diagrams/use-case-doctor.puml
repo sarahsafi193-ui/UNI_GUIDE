@@ -1,0 +1,92 @@
+@startuml use-case-doctor
+' Source: 03 (role doctor), 04 (US-02, US-20..23, US-26, US-27, US-30..32, US-40..42, US-45, US-46), DEC-05, DEC-11, DEC-13
+title UNI_GUIDE — Use Cases: Doctor
+left to right direction
+!include _style.iuml
+
+actor "Doctor" as D
+actor "Notification\nService" as N <<system>>
+actor "Scheduler\n(clock)" as CLK <<system>>
+
+rectangle "UNI_GUIDE" {
+  usecase "Log In\n(employee ID EMP-1xxx)" as Login
+  usecase "View My Courses,\nSections & Students" as Courses
+
+  package "Attendance" {
+    usecase "Open Attendance Session\n& Generate QR" as Open
+    usecase "Open Lecture Session\n(course)" as OpenLec
+    usecase "Open Practical Session\n(section without TA)" as OpenPrac
+    usecase "Extend / Regenerate QR" as Extend
+    usecase "Close Session" as Close
+    usecase "Mark Remaining Students Absent" as Absent
+    usecase "Edit Attendance Manually" as Manual
+    usecase "View Attendance Reports\n(per session, course, student)" as Reports
+    usecase "Highlight Students Over\nAbsence Limit" as Over
+  }
+
+  package "Grades" {
+    usecase "Enter Grades" as Enter
+    usecase "Enter Practical Grades\n(auto-approved)" as EnterPrac
+    usecase "Enter Theory Grades" as EnterTheory
+    usecase "Import Grades from File\n(CSV / Excel)" as Import
+    usecase "Approve / Return\nTA Practical Grades" as Approve
+    usecase "Publish Grades" as Publish
+    usecase "View Grading Deadline\n& Overdue Courses" as Deadline
+  }
+
+  package "Practical Sections" {
+    usecase "Transfer Student\nBetween Sections (MVP)" as Transfer
+    usecase "Record SectionTransfer\n(who, when, reason)" as Log
+    usecase "View Transfer History" as TrHist
+  }
+
+  usecase "View Requests of My Courses\n(read-only, Q-03 pending)" as Req
+  usecase "Receive Notifications\n& Reminders" as Notifs
+  usecase "Send Grading Deadline Reminder\n(3 days & 1 day before)" as Remind
+}
+
+D --> Login
+D --> Courses
+D --> OpenLec
+D --> OpenPrac
+D --> Close
+D --> Manual
+D --> Reports
+D --> EnterPrac
+D --> EnterTheory
+D --> Approve
+D --> Publish
+D --> Deadline
+D --> Transfer
+D --> TrHist
+D --> Req
+D --> Notifs
+CLK --> Remind
+Notifs <-- N
+
+Open <|-- OpenLec
+Open <|-- OpenPrac
+Enter <|-- EnterPrac
+Enter <|-- EnterTheory
+Extend .> Open : <<extend>>
+Close ..> Absent : <<include>>
+Reports ..> Over : <<include>>
+Import .> Enter : <<extend>>
+Transfer ..> Log : <<include>>
+Remind ..> Notifs : <<include>>
+
+note right of Publish
+  Publishes only entries whose practical
+  part is approved; the rest are excluded
+  and counted in skippedNotApproved
+end note
+note right of Transfer
+  Admin power; done by the course
+  doctor in the MVP (DEC-11).
+  Past attendance records keep their section.
+end note
+note bottom of Deadline
+  After the deadline the course is
+  shown as "overdue"; entry is not blocked (DEC-13)
+end note
+@enduml

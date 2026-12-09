@@ -1,0 +1,16 @@
+[
+  {
+    "id": "trf_0001",
+    "enrollmentId": "enr_0107",
+    "studentId": "stu_018",
+    "courseId": "crs_ne101",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "fromSectionId": "sec_0047",
+    "toSectionId": "sec_0046",
+    "transferredById": "doc_007",
+    "transferredByRole": "doctor",
+    "transferredAt": "2026-11-24T11:00:00+03:00",
+    "reason": "تعارض موعد الفئة 2 مع جلسة عملي لمادة محمّلة من السنة السابقة؛ النقل إلى الفئة 1 بموافقة دكتور المادة."
+  }
+]

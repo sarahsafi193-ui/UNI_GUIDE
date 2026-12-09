@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ta_001",
+    "employeeId": "EMP-2001",
+    "fullName": "أحمد ديب",
+    "departmentId": "dep_se",
+    "position": "teachingAssistant",
+    "email": "ta01@uni-guide.example",
+    "phone": "0973464097",
+    "photoUrl": null
+  },
+  {
+    "id": "ta_002",
+    "employeeId": "EMP-2002",
+    "fullName": "سلمى قباني",
+    "departmentId": "dep_se",
+    "position": "labSupervisor",
+    "email": "ta02@uni-guide.example",
+    "phone": "0950246633",
+    "photoUrl": null
+  },
+  {
+    "id": "ta_003",
+    "employeeId": "EMP-2003",
+    "fullName": "نور الدين حجازي",
+    "departmentId": "dep_ai",
+    "position": "teachingAssistant",
+    "email": "ta03@uni-guide.example",
+    "phone": "0982992312",
+    "photoUrl": null
+  },
+  {
+    "id": "ta_004",
+    "employeeId": "EMP-2004",
+    "fullName": "رغد الشهابي",
+    "departmentId": "dep_ne",
+    "position": "teachingAssistant",
+    "email": "ta04@uni-guide.example",
+    "phone": "0936480894",
+    "photoUrl": null
+  }
+]

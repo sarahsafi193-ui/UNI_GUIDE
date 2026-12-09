@@ -1,0 +1,64 @@
+---
+title: UNI_GUIDE — Sequence: Submit & Process a One-Window Request
+---
+sequenceDiagram
+    %% Source: docs/08-features/one-window-requests.md, docs/09-api-contract.md §4
+    autonumber
+    actor S as Student
+    participant SA as Student App<br/>(RequestController)
+    participant RR as RequestsRepository<br/>(Mock or API)
+    participant REG as RequestTypeRegistry<br/>+ EligibilityRule
+    participant CFG as AppConfig<br/>(requestTypes settings)
+    actor A as Admin<br/>(Mock Admin in MVP)
+    participant N as Notification Service
+
+    S->>SA: New request → choose type
+    alt type = makeupSession
+        SA->>RR: getMakeupEligibleSessions()
+        RR-->>SA: closed practical sessions the student missed<br/>(own section at session date, ≤ deadlineDays)
+        S->>SA: pick session + reason (+ optional files)
+    else type = practicalRetake
+        SA->>RR: getPracticalRetakeEligibleEnrollments()
+        RR-->>SA: enrollments with published practical mark
+        S->>SA: pick enrollment + retakeReason + reason (+ optional files)
+    end
+
+    opt Attach File (extend)
+        SA->>RR: upload attachment (POST /attachments)
+        RR-->>SA: attachmentId
+    end
+
+    SA->>RR: submitRequest(type, courseId, reason, payload, attachmentIds)
+    RR->>REG: of(type).rule.check(student, payload)
+    REG->>CFG: read type settings (enabled, deadlineDays, submissionWindow, …)
+    CFG-->>REG: settings
+    alt eligible
+        REG-->>RR: ok
+        RR->>RR: create Request (status = submitted)<br/>referenceNumber OW-YYYY-NNNNNN<br/>statusHistory += submitted
+        RR-->>SA: StudentRequest
+        SA-->>S: success + reference number
+    else not eligible
+        REG-->>RR: failure reason
+        RR-->>SA: REQUEST_DEADLINE_PASSED / REQUEST_NOT_ABSENT /<br/>REQUEST_OUTSIDE_WINDOW / REQUEST_ENROLLMENT_NOT_ELIGIBLE /<br/>REQUEST_DUPLICATE / REQUEST_TYPE_DISABLED
+        SA-->>S: translated error message
+    end
+
+    Note over A,RR: Processing — Admin role later, Mock Admin screen in the MVP
+    A->>RR: changeStatus(id, underReview)
+    RR->>RR: submitted → underReview (statusHistory += change)
+    RR->>N: requestStatusChanged
+    N-->>S: "Your request is under review"
+
+    alt approve
+        A->>RR: changeStatus(id, approved, note?)
+        RR->>RR: underReview → approved
+    else reject (note required)
+        A->>RR: changeStatus(id, rejected, note)
+        RR->>RR: underReview → rejected
+    end
+    RR->>N: requestStatusChanged (with decision note)
+    N-->>S: push notification with decision
+
+    S->>SA: open request details
+    SA->>RR: watchRequest(id)
+    RR-->>SA: request + status timeline

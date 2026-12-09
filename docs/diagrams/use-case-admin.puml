@@ -1,0 +1,60 @@
+@startuml use-case-admin
+' Source: 03 (admin column, future permission set), DEC-11, DEC-13, FR-70 (Mock Admin)
+title UNI_GUIDE — Use Cases: Admin (future role)
+left to right direction
+!include _style.iuml
+
+actor "Admin\n(Student Affairs)" as A <<future>> #F4F7FA;line:8A9BAD;line.dashed
+actor "Notification\nService" as N <<system>>
+
+rectangle "UNI_GUIDE" {
+  usecase "Log In" as Login <<future>>
+
+  package "One-Window Requests" {
+    usecase "Process Request" as Process <<future>>
+    usecase "Start Review\n(submitted → underReview)" as Review <<future>>
+    usecase "Approve / Reject\nwith Decision Note" as Decide <<future>>
+  }
+
+  package "Academic Administration" {
+    usecase "Manage Practical Sections" as Manage <<future>>
+    usecase "Transfer Student\nBetween Sections" as Transfer <<future>>
+    usecase "Set Grading Deadline\nper Term" as Deadline <<future>>
+    usecase "View Overdue Courses" as Overdue <<future>>
+  }
+
+  package "Oversight" {
+    usecase "Edit Attendance Manually" as Manual <<future>>
+    usecase "View Attendance Reports" as Reports <<future>>
+    usecase "Publish / Amend Grades" as Publish <<future>>
+  }
+
+  usecase "Send Notification" as Notify
+}
+
+A --> Login
+A --> Process
+A --> Manage
+A --> Transfer
+A --> Deadline
+A --> Overdue
+A --> Manual
+A --> Reports
+A --> Publish
+Notify --> N
+
+Process ..> Review : <<include>>
+Process ..> Decide : <<include>>
+Review ..> Notify : <<include>>
+Decide ..> Notify : <<include>>
+Transfer ..> Notify : <<include>>
+
+note top of A
+  Not in the MVP. Added later as a new
+  permission set without changing screens (03 §4).
+  MVP stand-ins:
+  • Process Request → "Mock Admin" screen (FR-70)
+  • Transfer Student → course Doctor (DEC-11)
+  • Grading deadline → AppConfig default (DEC-13)
+end note
+@enduml

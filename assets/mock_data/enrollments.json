@@ -1,0 +1,1406 @@
+[
+  {
+    "id": "enr_0001",
+    "studentId": "stu_001",
+    "courseId": "crs_se101",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0053"
+  },
+  {
+    "id": "enr_0002",
+    "studentId": "stu_001",
+    "courseId": "crs_se102",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0003",
+    "studentId": "stu_002",
+    "courseId": "crs_se101",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0054"
+  },
+  {
+    "id": "enr_0004",
+    "studentId": "stu_002",
+    "courseId": "crs_se102",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0005",
+    "studentId": "stu_003",
+    "courseId": "crs_se101",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0028"
+  },
+  {
+    "id": "enr_0006",
+    "studentId": "stu_003",
+    "courseId": "crs_se102",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0007",
+    "studentId": "stu_003",
+    "courseId": "crs_se103",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0036"
+  },
+  {
+    "id": "enr_0008",
+    "studentId": "stu_003",
+    "courseId": "crs_se201",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0055"
+  },
+  {
+    "id": "enr_0009",
+    "studentId": "stu_003",
+    "courseId": "crs_se202",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0056"
+  },
+  {
+    "id": "enr_0010",
+    "studentId": "stu_004",
+    "courseId": "crs_se101",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0028"
+  },
+  {
+    "id": "enr_0011",
+    "studentId": "stu_004",
+    "courseId": "crs_se102",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0012",
+    "studentId": "stu_004",
+    "courseId": "crs_se103",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0036"
+  },
+  {
+    "id": "enr_0013",
+    "studentId": "stu_004",
+    "courseId": "crs_se201",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0055"
+  },
+  {
+    "id": "enr_0014",
+    "studentId": "stu_004",
+    "courseId": "crs_se202",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0056"
+  },
+  {
+    "id": "enr_0015",
+    "studentId": "stu_005",
+    "courseId": "crs_se101",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0012"
+  },
+  {
+    "id": "enr_0016",
+    "studentId": "stu_005",
+    "courseId": "crs_se102",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0017",
+    "studentId": "stu_005",
+    "courseId": "crs_se103",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0017"
+  },
+  {
+    "id": "enr_0018",
+    "studentId": "stu_005",
+    "courseId": "crs_se201",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0029"
+  },
+  {
+    "id": "enr_0019",
+    "studentId": "stu_005",
+    "courseId": "crs_se202",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0030"
+  },
+  {
+    "id": "enr_0020",
+    "studentId": "stu_005",
+    "courseId": "crs_se203",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0037"
+  },
+  {
+    "id": "enr_0021",
+    "studentId": "stu_005",
+    "courseId": "crs_se301",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0057"
+  },
+  {
+    "id": "enr_0022",
+    "studentId": "stu_005",
+    "courseId": "crs_se302",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0023",
+    "studentId": "stu_006",
+    "courseId": "crs_se101",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0012"
+  },
+  {
+    "id": "enr_0024",
+    "studentId": "stu_006",
+    "courseId": "crs_se102",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0025",
+    "studentId": "stu_006",
+    "courseId": "crs_se103",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0017"
+  },
+  {
+    "id": "enr_0026",
+    "studentId": "stu_006",
+    "courseId": "crs_se201",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0029"
+  },
+  {
+    "id": "enr_0027",
+    "studentId": "stu_006",
+    "courseId": "crs_se202",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0030"
+  },
+  {
+    "id": "enr_0028",
+    "studentId": "stu_006",
+    "courseId": "crs_se203",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0037"
+  },
+  {
+    "id": "enr_0029",
+    "studentId": "stu_006",
+    "courseId": "crs_se301",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0057"
+  },
+  {
+    "id": "enr_0030",
+    "studentId": "stu_006",
+    "courseId": "crs_se302",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0031",
+    "studentId": "stu_007",
+    "courseId": "crs_se101",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0004"
+  },
+  {
+    "id": "enr_0032",
+    "studentId": "stu_007",
+    "courseId": "crs_se102",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0033",
+    "studentId": "stu_007",
+    "courseId": "crs_se103",
+    "academicYear": "2023-2024",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0006"
+  },
+  {
+    "id": "enr_0034",
+    "studentId": "stu_007",
+    "courseId": "crs_se201",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0013"
+  },
+  {
+    "id": "enr_0035",
+    "studentId": "stu_007",
+    "courseId": "crs_se202",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0014"
+  },
+  {
+    "id": "enr_0036",
+    "studentId": "stu_007",
+    "courseId": "crs_se203",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0018"
+  },
+  {
+    "id": "enr_0037",
+    "studentId": "stu_007",
+    "courseId": "crs_se301",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0031"
+  },
+  {
+    "id": "enr_0038",
+    "studentId": "stu_007",
+    "courseId": "crs_se302",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0039",
+    "studentId": "stu_007",
+    "courseId": "crs_se303",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0038"
+  },
+  {
+    "id": "enr_0040",
+    "studentId": "stu_007",
+    "courseId": "crs_se401",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0041",
+    "studentId": "stu_007",
+    "courseId": "crs_se402",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0058"
+  },
+  {
+    "id": "enr_0042",
+    "studentId": "stu_008",
+    "courseId": "crs_se101",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0004"
+  },
+  {
+    "id": "enr_0043",
+    "studentId": "stu_008",
+    "courseId": "crs_se102",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0044",
+    "studentId": "stu_008",
+    "courseId": "crs_se103",
+    "academicYear": "2023-2024",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0006"
+  },
+  {
+    "id": "enr_0045",
+    "studentId": "stu_008",
+    "courseId": "crs_se201",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0013"
+  },
+  {
+    "id": "enr_0046",
+    "studentId": "stu_008",
+    "courseId": "crs_se202",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0014"
+  },
+  {
+    "id": "enr_0047",
+    "studentId": "stu_008",
+    "courseId": "crs_se203",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0018"
+  },
+  {
+    "id": "enr_0048",
+    "studentId": "stu_008",
+    "courseId": "crs_se301",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0031"
+  },
+  {
+    "id": "enr_0049",
+    "studentId": "stu_008",
+    "courseId": "crs_se302",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0050",
+    "studentId": "stu_008",
+    "courseId": "crs_se303",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0038"
+  },
+  {
+    "id": "enr_0051",
+    "studentId": "stu_008",
+    "courseId": "crs_se401",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0052",
+    "studentId": "stu_008",
+    "courseId": "crs_se402",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0059"
+  },
+  {
+    "id": "enr_0053",
+    "studentId": "stu_009",
+    "courseId": "crs_ai101",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0039"
+  },
+  {
+    "id": "enr_0054",
+    "studentId": "stu_009",
+    "courseId": "crs_ai102",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0055",
+    "studentId": "stu_010",
+    "courseId": "crs_ai101",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0039"
+  },
+  {
+    "id": "enr_0056",
+    "studentId": "stu_010",
+    "courseId": "crs_ai102",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0057",
+    "studentId": "stu_011",
+    "courseId": "crs_ai101",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0019"
+  },
+  {
+    "id": "enr_0058",
+    "studentId": "stu_011",
+    "courseId": "crs_ai102",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0059",
+    "studentId": "stu_011",
+    "courseId": "crs_ai103",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0060",
+    "studentId": "stu_011",
+    "courseId": "crs_ai201",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0040"
+  },
+  {
+    "id": "enr_0061",
+    "studentId": "stu_011",
+    "courseId": "crs_ai202",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0062",
+    "studentId": "stu_012",
+    "courseId": "crs_ai101",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0019"
+  },
+  {
+    "id": "enr_0063",
+    "studentId": "stu_012",
+    "courseId": "crs_ai102",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0064",
+    "studentId": "stu_012",
+    "courseId": "crs_ai103",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0065",
+    "studentId": "stu_012",
+    "courseId": "crs_ai201",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0040"
+  },
+  {
+    "id": "enr_0066",
+    "studentId": "stu_012",
+    "courseId": "crs_ai202",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0067",
+    "studentId": "stu_013",
+    "courseId": "crs_ai101",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0007"
+  },
+  {
+    "id": "enr_0068",
+    "studentId": "stu_013",
+    "courseId": "crs_ai102",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0069",
+    "studentId": "stu_013",
+    "courseId": "crs_ai103",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0070",
+    "studentId": "stu_013",
+    "courseId": "crs_ai201",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0020"
+  },
+  {
+    "id": "enr_0071",
+    "studentId": "stu_013",
+    "courseId": "crs_ai202",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0072",
+    "studentId": "stu_013",
+    "courseId": "crs_ai203",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0032"
+  },
+  {
+    "id": "enr_0073",
+    "studentId": "stu_013",
+    "courseId": "crs_ai301",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0041"
+  },
+  {
+    "id": "enr_0074",
+    "studentId": "stu_013",
+    "courseId": "crs_ai302",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0043"
+  },
+  {
+    "id": "enr_0075",
+    "studentId": "stu_014",
+    "courseId": "crs_ai101",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0007"
+  },
+  {
+    "id": "enr_0076",
+    "studentId": "stu_014",
+    "courseId": "crs_ai102",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0077",
+    "studentId": "stu_014",
+    "courseId": "crs_ai103",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0078",
+    "studentId": "stu_014",
+    "courseId": "crs_ai201",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0020"
+  },
+  {
+    "id": "enr_0079",
+    "studentId": "stu_014",
+    "courseId": "crs_ai202",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0080",
+    "studentId": "stu_014",
+    "courseId": "crs_ai203",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0032"
+  },
+  {
+    "id": "enr_0081",
+    "studentId": "stu_014",
+    "courseId": "crs_ai301",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0042"
+  },
+  {
+    "id": "enr_0082",
+    "studentId": "stu_014",
+    "courseId": "crs_ai302",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0043"
+  },
+  {
+    "id": "enr_0083",
+    "studentId": "stu_015",
+    "courseId": "crs_ai101",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0001"
+  },
+  {
+    "id": "enr_0084",
+    "studentId": "stu_015",
+    "courseId": "crs_ai102",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0085",
+    "studentId": "stu_015",
+    "courseId": "crs_ai103",
+    "academicYear": "2023-2024",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0086",
+    "studentId": "stu_015",
+    "courseId": "crs_ai201",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0008"
+  },
+  {
+    "id": "enr_0087",
+    "studentId": "stu_015",
+    "courseId": "crs_ai202",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0088",
+    "studentId": "stu_015",
+    "courseId": "crs_ai203",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0015"
+  },
+  {
+    "id": "enr_0089",
+    "studentId": "stu_015",
+    "courseId": "crs_ai301",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0021"
+  },
+  {
+    "id": "enr_0090",
+    "studentId": "stu_015",
+    "courseId": "crs_ai302",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0022"
+  },
+  {
+    "id": "enr_0091",
+    "studentId": "stu_015",
+    "courseId": "crs_ai303",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0033"
+  },
+  {
+    "id": "enr_0092",
+    "studentId": "stu_015",
+    "courseId": "crs_ai401",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0044"
+  },
+  {
+    "id": "enr_0093",
+    "studentId": "stu_015",
+    "courseId": "crs_ai402",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0045"
+  },
+  {
+    "id": "enr_0094",
+    "studentId": "stu_016",
+    "courseId": "crs_ai101",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0001"
+  },
+  {
+    "id": "enr_0095",
+    "studentId": "stu_016",
+    "courseId": "crs_ai102",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0096",
+    "studentId": "stu_016",
+    "courseId": "crs_ai103",
+    "academicYear": "2023-2024",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0097",
+    "studentId": "stu_016",
+    "courseId": "crs_ai201",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0008"
+  },
+  {
+    "id": "enr_0098",
+    "studentId": "stu_016",
+    "courseId": "crs_ai202",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0099",
+    "studentId": "stu_016",
+    "courseId": "crs_ai203",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0015"
+  },
+  {
+    "id": "enr_0100",
+    "studentId": "stu_016",
+    "courseId": "crs_ai301",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0021"
+  },
+  {
+    "id": "enr_0101",
+    "studentId": "stu_016",
+    "courseId": "crs_ai302",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0022"
+  },
+  {
+    "id": "enr_0102",
+    "studentId": "stu_016",
+    "courseId": "crs_ai303",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0033"
+  },
+  {
+    "id": "enr_0103",
+    "studentId": "stu_016",
+    "courseId": "crs_ai401",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0044"
+  },
+  {
+    "id": "enr_0104",
+    "studentId": "stu_016",
+    "courseId": "crs_ai402",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0045"
+  },
+  {
+    "id": "enr_0105",
+    "studentId": "stu_017",
+    "courseId": "crs_ne101",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0046"
+  },
+  {
+    "id": "enr_0106",
+    "studentId": "stu_017",
+    "courseId": "crs_ne102",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0048"
+  },
+  {
+    "id": "enr_0107",
+    "studentId": "stu_018",
+    "courseId": "crs_ne101",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0046"
+  },
+  {
+    "id": "enr_0108",
+    "studentId": "stu_018",
+    "courseId": "crs_ne102",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0048"
+  },
+  {
+    "id": "enr_0109",
+    "studentId": "stu_019",
+    "courseId": "crs_ne101",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0023"
+  },
+  {
+    "id": "enr_0110",
+    "studentId": "stu_019",
+    "courseId": "crs_ne102",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0024"
+  },
+  {
+    "id": "enr_0111",
+    "studentId": "stu_019",
+    "courseId": "crs_ne103",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0034"
+  },
+  {
+    "id": "enr_0112",
+    "studentId": "stu_019",
+    "courseId": "crs_ne201",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0113",
+    "studentId": "stu_019",
+    "courseId": "crs_ne202",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0049"
+  },
+  {
+    "id": "enr_0114",
+    "studentId": "stu_020",
+    "courseId": "crs_ne101",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0023"
+  },
+  {
+    "id": "enr_0115",
+    "studentId": "stu_020",
+    "courseId": "crs_ne102",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0024"
+  },
+  {
+    "id": "enr_0116",
+    "studentId": "stu_020",
+    "courseId": "crs_ne103",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0034"
+  },
+  {
+    "id": "enr_0117",
+    "studentId": "stu_020",
+    "courseId": "crs_ne201",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0118",
+    "studentId": "stu_020",
+    "courseId": "crs_ne202",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0049"
+  },
+  {
+    "id": "enr_0119",
+    "studentId": "stu_021",
+    "courseId": "crs_ne101",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0009"
+  },
+  {
+    "id": "enr_0120",
+    "studentId": "stu_021",
+    "courseId": "crs_ne102",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0010"
+  },
+  {
+    "id": "enr_0121",
+    "studentId": "stu_021",
+    "courseId": "crs_ne103",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0016"
+  },
+  {
+    "id": "enr_0122",
+    "studentId": "stu_021",
+    "courseId": "crs_ne201",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0123",
+    "studentId": "stu_021",
+    "courseId": "crs_ne202",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0025"
+  },
+  {
+    "id": "enr_0124",
+    "studentId": "stu_021",
+    "courseId": "crs_ne203",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0125",
+    "studentId": "stu_021",
+    "courseId": "crs_ne301",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0050"
+  },
+  {
+    "id": "enr_0126",
+    "studentId": "stu_021",
+    "courseId": "crs_ne302",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0051"
+  },
+  {
+    "id": "enr_0127",
+    "studentId": "stu_022",
+    "courseId": "crs_ne101",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0009"
+  },
+  {
+    "id": "enr_0128",
+    "studentId": "stu_022",
+    "courseId": "crs_ne102",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0010"
+  },
+  {
+    "id": "enr_0129",
+    "studentId": "stu_022",
+    "courseId": "crs_ne103",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0016"
+  },
+  {
+    "id": "enr_0130",
+    "studentId": "stu_022",
+    "courseId": "crs_ne201",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0131",
+    "studentId": "stu_022",
+    "courseId": "crs_ne202",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0025"
+  },
+  {
+    "id": "enr_0132",
+    "studentId": "stu_022",
+    "courseId": "crs_ne203",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0133",
+    "studentId": "stu_022",
+    "courseId": "crs_ne301",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0050"
+  },
+  {
+    "id": "enr_0134",
+    "studentId": "stu_022",
+    "courseId": "crs_ne302",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0051"
+  },
+  {
+    "id": "enr_0135",
+    "studentId": "stu_023",
+    "courseId": "crs_ne101",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0002"
+  },
+  {
+    "id": "enr_0136",
+    "studentId": "stu_023",
+    "courseId": "crs_ne102",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0003"
+  },
+  {
+    "id": "enr_0137",
+    "studentId": "stu_023",
+    "courseId": "crs_ne103",
+    "academicYear": "2023-2024",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0005"
+  },
+  {
+    "id": "enr_0138",
+    "studentId": "stu_023",
+    "courseId": "crs_ne201",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0139",
+    "studentId": "stu_023",
+    "courseId": "crs_ne202",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0011"
+  },
+  {
+    "id": "enr_0140",
+    "studentId": "stu_023",
+    "courseId": "crs_ne203",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0141",
+    "studentId": "stu_023",
+    "courseId": "crs_ne301",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0026"
+  },
+  {
+    "id": "enr_0142",
+    "studentId": "stu_023",
+    "courseId": "crs_ne302",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0027"
+  },
+  {
+    "id": "enr_0143",
+    "studentId": "stu_023",
+    "courseId": "crs_ne303",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0035"
+  },
+  {
+    "id": "enr_0144",
+    "studentId": "stu_023",
+    "courseId": "crs_ne401",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0052"
+  },
+  {
+    "id": "enr_0145",
+    "studentId": "stu_023",
+    "courseId": "crs_ne402",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0146",
+    "studentId": "stu_024",
+    "courseId": "crs_ne101",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0002"
+  },
+  {
+    "id": "enr_0147",
+    "studentId": "stu_024",
+    "courseId": "crs_ne102",
+    "academicYear": "2023-2024",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0003"
+  },
+  {
+    "id": "enr_0148",
+    "studentId": "stu_024",
+    "courseId": "crs_ne103",
+    "academicYear": "2023-2024",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0005"
+  },
+  {
+    "id": "enr_0149",
+    "studentId": "stu_024",
+    "courseId": "crs_ne201",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0150",
+    "studentId": "stu_024",
+    "courseId": "crs_ne202",
+    "academicYear": "2024-2025",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0011"
+  },
+  {
+    "id": "enr_0151",
+    "studentId": "stu_024",
+    "courseId": "crs_ne203",
+    "academicYear": "2024-2025",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": null
+  },
+  {
+    "id": "enr_0152",
+    "studentId": "stu_024",
+    "courseId": "crs_ne301",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0026"
+  },
+  {
+    "id": "enr_0153",
+    "studentId": "stu_024",
+    "courseId": "crs_ne302",
+    "academicYear": "2025-2026",
+    "semester": 1,
+    "status": "completed",
+    "practicalSectionId": "sec_0027"
+  },
+  {
+    "id": "enr_0154",
+    "studentId": "stu_024",
+    "courseId": "crs_ne303",
+    "academicYear": "2025-2026",
+    "semester": 2,
+    "status": "completed",
+    "practicalSectionId": "sec_0035"
+  },
+  {
+    "id": "enr_0155",
+    "studentId": "stu_024",
+    "courseId": "crs_ne401",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": "sec_0052"
+  },
+  {
+    "id": "enr_0156",
+    "studentId": "stu_024",
+    "courseId": "crs_ne402",
+    "academicYear": "2026-2027",
+    "semester": 1,
+    "status": "active",
+    "practicalSectionId": null
+  }
+]

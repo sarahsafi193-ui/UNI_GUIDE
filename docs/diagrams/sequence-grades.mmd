@@ -1,0 +1,61 @@
+---
+title: UNI_GUIDE — Sequence: Enter, Approve & Publish Grades
+---
+sequenceDiagram
+    %% Source: docs/08-features/grades.md, docs/09-api-contract.md §6
+    autonumber
+    actor T as Teaching Assistant
+    participant TA as TA App<br/>(SectionGradesController)
+    participant GR as GradesRepository<br/>(Mock or API)
+    actor D as Course Doctor
+    participant DA as Doctor App<br/>(PracticalReview / GradeSheet)
+    participant N as Notification Service
+    actor S as Student
+
+    rect rgb(220, 232, 243)
+    Note over T,GR: 1 · Practical marks for a section
+    alt manual entry
+        T->>TA: enter practical marks
+    else import file (extend)
+        T->>TA: choose CSV / Excel
+        TA->>TA: parse + preview + validate rows
+    end
+    TA->>GR: savePracticalDraft(sectionId, changes)
+    GR-->>TA: practicalApprovalStatus = draft
+    T->>TA: Submit for approval
+    TA->>GR: submitPracticalForApproval(sectionId)
+    GR->>GR: draft / returned → pendingApproval
+    GR->>N: practicalGradesSubmitted
+    N-->>D: notification
+    end
+
+    rect rgb(244, 247, 250)
+    Note over D,GR: 2 · Doctor reviews practical marks
+    D->>DA: open section practical sheet
+    alt marks correct
+        DA->>GR: approvePractical(sectionId, entryIds)
+        GR->>GR: pendingApproval → approved
+        GR->>N: practicalGradesApproved → TA
+    else errors found (note required)
+        DA->>GR: returnPractical(sectionId, entryIds, note)
+        GR->>GR: pendingApproval → returned
+        GR->>N: practicalGradesReturned → TA (with note)
+        Note over T,GR: TA fixes and resubmits (back to step 1)
+    end
+    end
+
+    rect rgb(220, 232, 243)
+    Note over D,GR: 3 · Theory marks and publishing
+    D->>DA: enter theory marks (manual or import)
+    DA->>GR: saveDraft(courseId, term, changes)
+    GR->>GR: compute totalMark + result (passMark from AppConfig)
+    D->>DA: Publish
+    DA->>GR: publish(courseId, term)
+    GR->>GR: publish entries whose practical part is approved<br/>(others excluded, counted in skippedNotApproved)<br/>status draft → published, publishedAt = now
+    GR-->>DA: published count + skippedNotApproved
+    GR->>N: gradesPublished (each affected student)
+    N-->>S: "New grade published"
+    end
+
+    S->>GR: getMyPublishedGrades()
+    GR-->>S: published grades only, grouped by year & term

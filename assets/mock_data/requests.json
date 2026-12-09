@@ -1,0 +1,366 @@
+[
+  {
+    "id": "req_0001",
+    "referenceNumber": "OW-2026-000001",
+    "type": "makeupSession",
+    "studentId": "stu_005",
+    "courseId": "crs_se301",
+    "reason": "تغيبت عن جلسة العملي بسبب وعكة صحية، ومرفق تقرير طبي.",
+    "payload": {
+      "sessionId": "ses_0088",
+      "practicalSectionId": "sec_0057",
+      "missedOn": "2026-11-15"
+    },
+    "attachments": [
+      {
+        "id": "att_file_0001",
+        "fileName": "medical_report.jpg",
+        "mimeType": "image/jpeg",
+        "sizeBytes": 245812,
+        "url": "mock://attachments/medical_report.jpg"
+      }
+    ],
+    "status": "approved",
+    "decisionNote": "تمت الموافقة، يحضر الطالب جلسة التعويض يوم الأحد في مخبر البرمجيات 1.",
+    "statusHistory": [
+      {
+        "status": "submitted",
+        "at": "2026-11-16T09:12:00+03:00",
+        "byUserId": "stu_005",
+        "byRole": "student",
+        "note": null
+      },
+      {
+        "status": "underReview",
+        "at": "2026-11-17T10:00:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": null
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-19T12:30:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": "تمت الموافقة، يحضر الطالب جلسة التعويض يوم الأحد في مخبر البرمجيات 1."
+      }
+    ],
+    "createdAt": "2026-11-16T09:12:00+03:00",
+    "updatedAt": "2026-11-19T12:30:00+03:00"
+  },
+  {
+    "id": "req_0002",
+    "referenceNumber": "OW-2026-000002",
+    "type": "makeupSession",
+    "studentId": "stu_017",
+    "courseId": "crs_ne101",
+    "reason": "كنت مسافراً لظرف عائلي طارئ (وفاة أحد الأقارب).",
+    "payload": {
+      "sessionId": "ses_0036",
+      "practicalSectionId": "sec_0046",
+      "missedOn": "2026-11-18"
+    },
+    "attachments": [],
+    "status": "rejected",
+    "decisionNote": "لم يُرفق ما يثبت العذر. يمكن إعادة التقديم مع الوثيقة خلال المهلة.",
+    "statusHistory": [
+      {
+        "status": "submitted",
+        "at": "2026-11-19T08:40:00+03:00",
+        "byUserId": "stu_017",
+        "byRole": "student",
+        "note": null
+      },
+      {
+        "status": "underReview",
+        "at": "2026-11-19T13:00:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": null
+      },
+      {
+        "status": "rejected",
+        "at": "2026-11-21T11:15:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": "لم يُرفق ما يثبت العذر. يمكن إعادة التقديم مع الوثيقة خلال المهلة."
+      }
+    ],
+    "createdAt": "2026-11-19T08:40:00+03:00",
+    "updatedAt": "2026-11-21T11:15:00+03:00"
+  },
+  {
+    "id": "req_0003",
+    "referenceNumber": "OW-2026-000003",
+    "type": "makeupSession",
+    "studentId": "stu_017",
+    "courseId": "crs_ne101",
+    "reason": "إعادة تقديم للطلب السابق مع شهادة الوفاة المصدقة.",
+    "payload": {
+      "sessionId": "ses_0036",
+      "practicalSectionId": "sec_0046",
+      "missedOn": "2026-11-18"
+    },
+    "attachments": [
+      {
+        "id": "att_file_0002",
+        "fileName": "death_certificate.pdf",
+        "mimeType": "application/pdf",
+        "sizeBytes": 512330,
+        "url": "mock://attachments/death_certificate.pdf"
+      }
+    ],
+    "status": "underReview",
+    "decisionNote": null,
+    "statusHistory": [
+      {
+        "status": "submitted",
+        "at": "2026-11-22T09:05:00+03:00",
+        "byUserId": "stu_017",
+        "byRole": "student",
+        "note": null
+      },
+      {
+        "status": "underReview",
+        "at": "2026-11-24T10:20:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": null
+      }
+    ],
+    "createdAt": "2026-11-22T09:05:00+03:00",
+    "updatedAt": "2026-11-24T10:20:00+03:00"
+  },
+  {
+    "id": "req_0004",
+    "referenceNumber": "OW-2026-000004",
+    "type": "makeupSession",
+    "studentId": "stu_013",
+    "courseId": "crs_ai301",
+    "reason": "تعارض موعد جلسة العملي مع امتحان مادة محمّلة من السنة السابقة.",
+    "payload": {
+      "sessionId": "ses_0021",
+      "practicalSectionId": "sec_0041",
+      "missedOn": "2026-12-03"
+    },
+    "attachments": [
+      {
+        "id": "att_file_0003",
+        "fileName": "exam_schedule.png",
+        "mimeType": "image/png",
+        "sizeBytes": 188004,
+        "url": "mock://attachments/exam_schedule.png"
+      }
+    ],
+    "status": "submitted",
+    "decisionNote": null,
+    "statusHistory": [
+      {
+        "status": "submitted",
+        "at": "2026-12-07T14:22:00+03:00",
+        "byUserId": "stu_013",
+        "byRole": "student",
+        "note": null
+      }
+    ],
+    "createdAt": "2026-12-07T14:22:00+03:00",
+    "updatedAt": "2026-12-07T14:22:00+03:00"
+  },
+  {
+    "id": "req_0005",
+    "referenceNumber": "OW-2026-000005",
+    "type": "practicalRetake",
+    "studentId": "stu_008",
+    "courseId": "crs_se402",
+    "reason": "تعطل الحاسوب المحمول أثناء تسليم مشروع العملي ولم يُحفظ العمل، فحصلت على 18/30. أرغب بإعادة العملي.",
+    "payload": {
+      "enrollmentId": "enr_0052",
+      "academicYear": "2026-2027",
+      "semester": 1,
+      "retakeReason": "improvement",
+      "practicalMarkAtRequest": 18
+    },
+    "attachments": [],
+    "status": "submitted",
+    "decisionNote": null,
+    "statusHistory": [
+      {
+        "status": "submitted",
+        "at": "2026-12-08T19:47:00+03:00",
+        "byUserId": "stu_008",
+        "byRole": "student",
+        "note": null
+      }
+    ],
+    "createdAt": "2026-12-08T19:47:00+03:00",
+    "updatedAt": "2026-12-08T19:47:00+03:00"
+  },
+  {
+    "id": "req_0006",
+    "referenceNumber": "OW-2026-000006",
+    "type": "makeupSession",
+    "studentId": "stu_023",
+    "courseId": "crs_ne401",
+    "reason": "مشاركة في مسابقة البرمجة الوطنية ممثلاً عن الكلية.",
+    "payload": {
+      "sessionId": "ses_0062",
+      "practicalSectionId": "sec_0052",
+      "missedOn": "2026-11-19"
+    },
+    "attachments": [
+      {
+        "id": "att_file_0004",
+        "fileName": "participation_letter.pdf",
+        "mimeType": "application/pdf",
+        "sizeBytes": 301442,
+        "url": "mock://attachments/participation_letter.pdf"
+      }
+    ],
+    "status": "approved",
+    "decisionNote": "موافقة. يتم التنسيق مع مشرف العملي لتحديد موعد التعويض.",
+    "statusHistory": [
+      {
+        "status": "submitted",
+        "at": "2026-11-20T08:00:00+03:00",
+        "byUserId": "stu_023",
+        "byRole": "student",
+        "note": null
+      },
+      {
+        "status": "underReview",
+        "at": "2026-11-20T11:30:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": null
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-21T09:45:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": "موافقة. يتم التنسيق مع مشرف العملي لتحديد موعد التعويض."
+      }
+    ],
+    "createdAt": "2026-11-20T08:00:00+03:00",
+    "updatedAt": "2026-11-21T09:45:00+03:00"
+  },
+  {
+    "id": "req_0007",
+    "referenceNumber": "OW-2026-000007",
+    "type": "makeupSession",
+    "studentId": "stu_011",
+    "courseId": "crs_ai201",
+    "reason": "مراجعة طبية في المشفى (موعد مسبق).",
+    "payload": {
+      "sessionId": "ses_0012",
+      "practicalSectionId": "sec_0040",
+      "missedOn": "2026-12-01"
+    },
+    "attachments": [
+      {
+        "id": "att_file_0005",
+        "fileName": "appointment.jpg",
+        "mimeType": "image/jpeg",
+        "sizeBytes": 143220,
+        "url": "mock://attachments/appointment.jpg"
+      }
+    ],
+    "status": "underReview",
+    "decisionNote": null,
+    "statusHistory": [
+      {
+        "status": "submitted",
+        "at": "2026-12-02T10:10:00+03:00",
+        "byUserId": "stu_011",
+        "byRole": "student",
+        "note": null
+      },
+      {
+        "status": "underReview",
+        "at": "2026-12-04T09:00:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": null
+      }
+    ],
+    "createdAt": "2026-12-02T10:10:00+03:00",
+    "updatedAt": "2026-12-04T09:00:00+03:00"
+  },
+  {
+    "id": "req_0008",
+    "referenceNumber": "OW-2026-000008",
+    "type": "makeupSession",
+    "studentId": "stu_001",
+    "courseId": "crs_se101",
+    "reason": "لم أتمكن من الوصول بسبب انقطاع المواصلات.",
+    "payload": {
+      "sessionId": "ses_0073",
+      "practicalSectionId": "sec_0053",
+      "missedOn": "2026-11-30"
+    },
+    "attachments": [],
+    "status": "rejected",
+    "decisionNote": "العذر غير مقبول وفق تعليمات الكلية؛ لا تُعوَّض الجلسة.",
+    "statusHistory": [
+      {
+        "status": "submitted",
+        "at": "2026-12-01T07:55:00+03:00",
+        "byUserId": "stu_001",
+        "byRole": "student",
+        "note": null
+      },
+      {
+        "status": "underReview",
+        "at": "2026-12-01T12:00:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": null
+      },
+      {
+        "status": "rejected",
+        "at": "2026-12-02T10:00:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": "العذر غير مقبول وفق تعليمات الكلية؛ لا تُعوَّض الجلسة."
+      }
+    ],
+    "createdAt": "2026-12-01T07:55:00+03:00",
+    "updatedAt": "2026-12-02T10:00:00+03:00"
+  },
+  {
+    "id": "req_0009",
+    "referenceNumber": "OW-2026-000009",
+    "type": "practicalRetake",
+    "studentId": "stu_016",
+    "courseId": "crs_ai101",
+    "reason": "رسبت في المادة في العام الماضي وأرغب بإعادة العملي مع طلاب هذا العام.",
+    "payload": {
+      "enrollmentId": "enr_0094",
+      "academicYear": "2023-2024",
+      "semester": 1,
+      "retakeReason": "failed",
+      "practicalMarkAtRequest": 18
+    },
+    "attachments": [],
+    "status": "underReview",
+    "decisionNote": null,
+    "statusHistory": [
+      {
+        "status": "submitted",
+        "at": "2026-12-05T11:00:00+03:00",
+        "byUserId": "stu_016",
+        "byRole": "student",
+        "note": null
+      },
+      {
+        "status": "underReview",
+        "at": "2026-12-07T09:30:00+03:00",
+        "byUserId": "adm_001",
+        "byRole": "admin",
+        "note": null
+      }
+    ],
+    "createdAt": "2026-12-05T11:00:00+03:00",
+    "updatedAt": "2026-12-07T09:30:00+03:00"
+  }
+]

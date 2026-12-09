@@ -1,0 +1,65 @@
+---
+title: UNI_GUIDE — Sequence: QR Attendance (Lecture or Practical Section)
+---
+sequenceDiagram
+    %% Source: docs/08-features/attendance.md, docs/09-api-contract.md §5
+    autonumber
+    actor I as Instructor<br/>(Doctor or Teaching Assistant)
+    participant IA as Instructor App<br/>(LiveSessionController)
+    participant AR as AttendanceRepository<br/>(Mock or API)
+    participant SP as SessionPolicy<br/>(allowedSessionTypesByRole)
+    actor S as Student
+    participant SA as Student App<br/>(QR Scanner)
+
+    I->>IA: Open session (lecture for course / practical for section)
+    IA->>AR: openSession(courseId, type, sectionId?, qrValidityMinutes)
+    AR->>SP: canOpen(user, type, section)
+    alt not allowed
+        SP-->>AR: false
+        AR-->>IA: ATTENDANCE_SESSION_TYPE_NOT_ALLOWED /<br/>ATTENDANCE_NOT_SECTION_INSTRUCTOR / ATTENDANCE_NOT_COURSE_OWNER
+    else allowed
+        SP-->>AR: true
+        AR->>AR: no other open session for course/section?<br/>create session (conductorId, conductorRole)<br/>qrNonce + qrExpiresAt
+        AR-->>IA: session + QR payload {sid, nonce, exp, sig}
+        IA->>IA: show QR + countdown
+    end
+
+    loop every 5 s while open
+        IA->>AR: watchSession(sessionId)
+        AR-->>IA: present count, QR state
+    end
+
+    opt Regenerate / extend QR
+        I->>IA: "New code"
+        IA->>AR: regenerateQr(sessionId)
+        AR->>AR: new nonce (old code becomes invalid)
+    end
+
+    S->>SA: scan QR
+    SA->>SA: decode + format check
+    SA->>AR: checkIn(qrPayload)
+    AR->>AR: Validate QR:<br/>session open? not expired? current nonce?<br/>student in roster (course / section)? not already recorded?
+    alt valid
+        AR->>AR: create AttendanceRecord(present, method = qr,<br/>practicalSectionId snapshot)
+        AR-->>SA: CheckInResult.success
+        SA-->>S: "Attendance recorded"
+    else already checked in
+        AR-->>SA: ATTENDANCE_ALREADY_CHECKED_IN
+    else expired / replaced code
+        AR-->>SA: ATTENDANCE_QR_EXPIRED / ATTENDANCE_QR_INVALID
+    else not in this course / section
+        AR-->>SA: ATTENDANCE_NOT_ENROLLED / ATTENDANCE_WRONG_SECTION
+    else session closed
+        AR-->>SA: ATTENDANCE_SESSION_CLOSED
+    end
+
+    I->>IA: Close session
+    IA->>AR: closeSession(sessionId)
+    AR->>AR: every roster student without a record →<br/>AttendanceRecord(absent, method = system)
+    AR-->>IA: SessionSummary(present, absent)
+
+    opt Manual correction (current term only)
+        I->>IA: toggle a student present/absent + note
+        IA->>AR: setStudentAttendance(sessionId, studentId, status, note)
+        AR-->>IA: AttendanceRecord(method = manual)
+    end
