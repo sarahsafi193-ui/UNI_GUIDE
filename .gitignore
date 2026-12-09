@@ -64,3 +64,11 @@ GoogleService-Info.plist
 
 # Large local mock data (not versioned)
 assets/mock_data_large/
+
+# Python helper scripts (tool/) — kept from the remote template
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.envrc
+.pypirc
