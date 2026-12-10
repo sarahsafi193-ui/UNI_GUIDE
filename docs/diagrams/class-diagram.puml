@@ -379,16 +379,8 @@ MakeupSessionPayload ..> AttendanceSession : sessionId
 PracticalRetakePayload ..> Enrollment : enrollmentId
 
 ' ---------------- Layers ----------------
-MockRepos ..|> AuthRepository
-MockRepos ..|> RequestsRepository
-MockRepos ..|> AttendanceRepository
-MockRepos ..|> GradesRepository
-MockRepos ..|> SectionsRepository
-ApiRepos ..|> AuthRepository
-ApiRepos ..|> RequestsRepository
-ApiRepos ..|> AttendanceRepository
-ApiRepos ..|> GradesRepository
-ApiRepos ..|> SectionsRepository
+MockRepos ..|> RequestsRepository : implements all 8
+ApiRepos ..|> RequestsRepository : implements all 8
 MockRepos --> MockDatabase
 ApiRepos --> ApiClient
 MockRepos ..> SessionPolicy
@@ -396,4 +388,15 @@ MockRepos ..> RequestTypeRegistry
 DeadlineReminderService --> GradingDeadlinePolicy
 DeadlineReminderService --> ConfigRepository
 DeadlineReminderService --> NotificationsRepository
+
+' ---------------- Layout only (hidden links keep the diagram compact) ----------------
+AuthRepository -[hidden]down- AcademicRepository
+AcademicRepository -[hidden]down- SectionsRepository
+SectionsRepository -[hidden]down- ConfigRepository
+RequestsRepository -[hidden]down- AttendanceRepository
+AttendanceRepository -[hidden]down- GradesRepository
+GradesRepository -[hidden]down- NotificationsRepository
+SessionPolicy -[hidden]down- GradingDeadlinePolicy
+GradingDeadlinePolicy -[hidden]down- AttendanceCalculator
+MockDatabase -[hidden]down- ApiClient
 @enduml

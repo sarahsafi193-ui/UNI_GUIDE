@@ -31,7 +31,7 @@ rectangle "UNI_GUIDE" {
   }
 
   package "Grades" {
-    usecase "View Published Grades\n(by year & term)" as Grades
+    usecase "View Published Grades\n(by year & term)" as ViewGrades
   }
 
   usecase "Receive Notifications" as Notifs
@@ -44,7 +44,7 @@ S --> Track
 S --> Scan
 S --> History
 S --> Absence
-S --> Grades
+S --> ViewGrades
 S --> Notifs
 Notifs <-- N
 
@@ -57,7 +57,7 @@ Attach .> Submit : <<extend>>
 Cancel .> Track : <<extend>>\n[status = submitted]
 Scan ..> Validate : <<include>>
 
-note right of Grades
+note right of ViewGrades
   Only grades with status = published;
   drafts are never visible (FR-47)
 end note
