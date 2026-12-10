@@ -1,0 +1,361 @@
+@startuml erd-ar
+' مخطط الكيانات والعلاقات — النسخة العربية (ترميز Crow's Foot)
+' المصدر: docs/05-data-model.md · مطابق لـ ../erd.puml (نفس الحقول والعلاقات، التسميات بالعربية)
+' * إلزامي · <<PK>> مفتاح أساسي · <<FK>> مفتاح أجنبي · <<UK>> قيمة فريدة · ? يقبل الفراغ
+
+title Uni Guide — مخطط الكيانات والعلاقات (ERD)
+
+left to right direction
+hide circle
+hide empty members
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam nodesep 45
+skinparam ranksep 70
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #004470
+  HeaderBackgroundColor #DCE8F3
+  ArrowColor #004470
+}
+skinparam class<<config>> {
+  BackgroundColor #F4F7FA
+  BorderColor #8A9BB0
+}
+skinparam class<<junction>> {
+  BackgroundColor #FFF8EC
+  BorderColor #B37400
+}
+skinparam note {
+  BackgroundColor #FFFBF2
+  BorderColor #F5A623
+}
+
+' ========================= البنية الأكاديمية =========================
+package "البنية الأكاديمية" #FAFCFE {
+  entity "القسم\nDepartment" as Department {
+    * id : String <<PK>>
+    --
+    * code : String <<UK>>
+    * nameAr : String
+    * nameEn : String
+  }
+
+  entity "الطالب\nStudent" as Student {
+    * id : String <<PK>>
+    --
+    * universityId : String <<UK>>
+    * fullName : String
+    * departmentId : String <<FK>>
+    * studyYear : int
+    email : String?
+    phone : String?
+    photoUrl : String?
+    * status : StudentStatus
+  }
+
+  entity "الدكتور\nDoctor" as Doctor {
+    * id : String <<PK>>
+    --
+    * employeeId : String <<UK>>
+    * fullName : String
+    * departmentId : String <<FK>>
+    * academicTitle : AcademicTitle
+    email : String?
+    phone : String?
+    photoUrl : String?
+  }
+
+  entity "المعيد\nTeachingAssistant" as TeachingAssistant {
+    * id : String <<PK>>
+    --
+    * employeeId : String <<UK>>
+    * fullName : String
+    * departmentId : String <<FK>>
+    * position : TaPosition
+    email : String?
+    phone : String?
+    photoUrl : String?
+  }
+
+  entity "المادة\nCourse" as Course {
+    * id : String <<PK>>
+    --
+    * code : String <<UK>>
+    * nameAr : String
+    * nameEn : String
+    * departmentId : String <<FK>>
+    * studyYear : int
+    * semester : int
+    * creditHours : int
+    * hasPractical : bool
+    * practicalMaxMark : int
+    * theoryMaxMark : int
+    * doctorId : String <<FK>>
+  }
+
+  entity "الفئة العملية\nPracticalSection" as PracticalSection {
+    * id : String <<PK>>
+    --
+    * courseId : String <<FK>>
+    * academicYear : String
+    * semester : int
+    * code : String
+    * nameAr : String
+    * nameEn : String
+    teachingAssistantId : String? <<FK>>
+    location : String?
+    * capacity : int
+    schedule : Json?
+    ..
+    UK (courseId, academicYear, semester, code)
+  }
+
+  entity "التسجيل في مادة\nEnrollment" as Enrollment <<junction>> {
+    * id : String <<PK>>
+    --
+    * studentId : String <<FK>>
+    * courseId : String <<FK>>
+    * academicYear : String
+    * semester : int
+    * status : EnrollmentStatus
+    practicalSectionId : String? <<FK>>
+    ..
+    UK (studentId, courseId, academicYear, semester)
+  }
+
+  entity "نقل بين الفئات\nSectionTransfer" as SectionTransfer {
+    * id : String <<PK>>
+    --
+    * enrollmentId : String <<FK>>
+    * studentId : String <<FK>>
+    * courseId : String <<FK>>
+    * academicYear : String
+    * semester : int
+    * fromSectionId : String <<FK>>
+    * toSectionId : String <<FK>>
+    * transferredById : String
+    * transferredByRole : UserRole
+    * transferredAt : DateTime
+    * reason : String
+  }
+}
+
+' ========================= العلامات =========================
+package "العلامات" #FAFCFE {
+  entity "سجل العلامات\nGradeEntry" as GradeEntry {
+    * id : String <<PK>>
+    --
+    * enrollmentId : String <<FK>> <<UK>>
+    * studentId : String <<FK>>
+    * courseId : String <<FK>>
+    * academicYear : String
+    * semester : int
+    practicalSectionId : String? <<FK>>
+    practicalMark : int?
+    theoryMark : int?
+    totalMark : int?
+    result : GradeResult?
+    * status : GradeStatus
+    publishedAt : DateTime?
+    * updatedAt : DateTime
+    practicalEnteredById : String?
+    practicalEnteredByRole : UserRole?
+    practicalApprovalStatus : PracticalApprovalStatus?
+    practicalApprovedById : String? <<FK>>
+    practicalApprovedAt : DateTime?
+    practicalReviewNote : String?
+    theoryEnteredById : String? <<FK>>
+  }
+
+  entity "موعد اعتماد العلامات\nTermGradingDeadline" as TermGradingDeadline <<config>> {
+    * academicYear : String <<PK>>
+    * semester : int <<PK>>
+    --
+    * approvalDeadline : DateTime
+    * source : DeadlineSource
+    setById : String?
+    setAt : DateTime?
+  }
+}
+
+' ========================= الحضور =========================
+package "الحضور" #FAFCFE {
+  entity "جلسة الحضور\nAttendanceSession" as AttendanceSession {
+    * id : String <<PK>>
+    --
+    * courseId : String <<FK>>
+    practicalSectionId : String? <<FK>>
+    * type : SessionType
+    * title : String
+    * location : String
+    * academicYear : String
+    * semester : int
+    * conductorId : String
+    * conductorRole : UserRole
+    * startedAt : DateTime
+    * qrValidityMinutes : int
+    * qrNonce : String
+    * qrExpiresAt : DateTime
+    closedAt : DateTime?
+    * status : SessionStatus
+  }
+
+  entity "سجل الحضور\nAttendanceRecord" as AttendanceRecord <<junction>> {
+    * id : String <<PK>>
+    --
+    * sessionId : String <<FK>>
+    * studentId : String <<FK>>
+    practicalSectionId : String? <<FK>> (لقطة)
+    * status : AttendanceStatus
+    * method : AttendanceMethod
+    * recordedAt : DateTime
+    recordedBy : String?
+    note : String?
+    ..
+    UK (sessionId, studentId)
+  }
+}
+
+' ========================= الطلبات =========================
+package "النافذة الواحدة (الطلبات)" #FAFCFE {
+  entity "نوع الطلب\nRequestType" as RequestType <<config>> {
+    * key : String <<PK>>
+    --
+    * enabled : bool
+    * target : RequestTarget
+    * maxAttachments : int
+    * attachmentRequired : bool
+    * settings : Json
+    * payloadSchema : Json
+  }
+
+  entity "الطلب\nRequest" as Request {
+    * id : String <<PK>>
+    --
+    * referenceNumber : String <<UK>>
+    * type : String <<FK>>
+    * studentId : String <<FK>>
+    courseId : String? <<FK>>
+    * reason : String
+    * payload : Json
+    * status : RequestStatus
+    decisionNote : String?
+    * createdAt : DateTime
+    * updatedAt : DateTime
+  }
+
+  entity "تغيّر حالة الطلب\nRequestStatusChange" as RequestStatusChange {
+    * requestId : String <<PK>> <<FK>>
+    * seq : int <<PK>>
+    --
+    * status : RequestStatus
+    * at : DateTime
+    * byUserId : String
+    * byRole : UserRole
+    note : String?
+  }
+
+  entity "المرفق\nAttachment" as Attachment {
+    * id : String <<PK>>
+    --
+    requestId : String? <<FK>>
+    * fileName : String
+    * mimeType : String
+    * sizeBytes : int
+    * url : String
+  }
+}
+
+' ========================= الإشعارات =========================
+package "الإشعارات" #FAFCFE {
+  entity "الإشعار\nNotification" as Notification {
+    * id : String <<PK>>
+    --
+    * userId : String
+    * type : NotificationType
+    * title : String
+    * body : String
+    refType : String?
+    refId : String?
+    * isRead : bool
+    * createdAt : DateTime
+  }
+}
+
+' ========================= العلاقات =========================
+' البنية الأكاديمية
+Department ||--o{ Student : "يضم"
+Department ||--o{ Doctor : "يضم"
+Department ||--o{ TeachingAssistant : "يضم"
+Department ||--o{ Course : "يقدّم"
+Doctor ||--o{ Course : "مسؤول عن"
+Course ||--o{ PracticalSection : "تُقسم إلى (لكل فصل)"
+TeachingAssistant |o--o{ PracticalSection : "يدرّس"
+
+' الطالب ↔ المادة: متعدد-لمتعدد عبر جدول الربط Enrollment
+Student ||--o{ Enrollment : "يسجّل"
+Course ||--o{ Enrollment : "يُسجَّل فيها"
+PracticalSection |o--o{ Enrollment : "الفئة الحالية"
+
+' النقل بين الفئات (سجل إلحاقي)
+Enrollment ||--o{ SectionTransfer : "سجل النقل"
+PracticalSection ||--o{ SectionTransfer : "من"
+PracticalSection ||--o{ SectionTransfer : "إلى"
+
+' العلامات
+Enrollment ||--o| GradeEntry : "له علامة"
+PracticalSection |o--o{ GradeEntry : "كشف العملي"
+Doctor |o--o{ GradeEntry : "يعتمد العملي"
+Doctor |o--o{ GradeEntry : "يدخل النظري"
+
+' الحضور: الطالب ↔ الجلسة متعدد-لمتعدد عبر جدول الربط AttendanceRecord
+Course ||--o{ AttendanceSession : "لها جلسات"
+PracticalSection |o--o{ AttendanceSession : "جلسات العملي"
+AttendanceSession ||--o{ AttendanceRecord : "تحتوي"
+Student ||--o{ AttendanceRecord : "له"
+PracticalSection |o--o{ AttendanceRecord : "سُجّل فيها (لقطة)"
+
+' الطلبات
+RequestType ||--o{ Request : "يحدد"
+Student ||--o{ Request : "يقدّم"
+Course |o--o{ Request : "يخص"
+Request ||--|{ RequestStatusChange : "سجل الحالات"
+Request |o--o{ Attachment : "له"
+AttendanceSession |o..o{ Request : "جلسة تعويضية (payload.sessionId)"
+Enrollment |o..o{ Request : "إعادة العملي (payload.enrollmentId)"
+
+note bottom of Request
+  الخط المتقطع مرجع منطقي محفوظ في حقل payload
+  الخاص بكل نوع طلب (الطلب العام)، وليس مفتاحاً أجنبياً:
+  جلسة تعويضية ← payload.sessionId
+  إعادة العملي ← payload.enrollmentId
+end note
+
+note bottom of AttendanceSession
+  مراجع متعددة الأشكال (بلا مفتاح أجنبي فعلي):
+  conductorId و transferredById و practicalEnteredById
+  و Notification.userId تشير إلى طالب أو دكتور أو معيد
+  أو إدارة، ويحدد الجدولَ حقلُ ...Role المرافق.
+  قاعدة صلاحيات وليست قيداً في البنية: المعيد يدير جلسات العملي فقط.
+end note
+
+note top of GradeEntry
+  studentId و courseId و academicYear و semester
+  نُسخت من التسجيل لتسريع الاستعلام؛ العلاقة الأساسية
+  عبر enrollmentId (سجل علامات واحد لكل تسجيل).
+end note
+
+legend right
+  |= الرمز |= المعنى |
+  | <back:#FFF8EC> كيان رملي </back> | جدول ربط لعلاقة متعدد-لمتعدد |
+  | <back:#F4F7FA> كيان رمادي </back> | إعداد قابل للتعديل |
+  | شَرطتان على الخط | واحد بالضبط (إلزامي) |
+  | دائرة على الخط | اختياري (صفر) |
+  | شوكة (رجل الغراب) | متعدد (أكثر من واحد) |
+  | خط متقطع | مرجع منطقي عبر payload (بلا مفتاح أجنبي) |
+endlegend
+@enduml

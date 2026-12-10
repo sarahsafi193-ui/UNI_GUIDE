@@ -18,6 +18,11 @@
 | [sequence-request.mmd](sequence-request.mmd) | Sequence | Mermaid | تقديم طلب (تعويض / إعادة عملي) ومعالجته |
 | [sequence-attendance-qr.mmd](sequence-attendance-qr.mmd) | Sequence | Mermaid | تسجيل الحضور بـ QR |
 | [sequence-grades.mmd](sequence-grades.mmd) | Sequence | Mermaid | إدخال العلامات واعتمادها ونشرها |
+| [ar/use-case-ar.puml](ar/use-case-ar.puml) | Use Case | PlantUML | **النسخة العربية** للمخطط العام (للمشرف) |
+| [ar/erd-ar.puml](ar/erd-ar.puml) | ERD (Crow's Foot) | PlantUML | **النسخة العربية** — نفس الحقول والعلاقات الـ 29 في `erd.puml` |
+| [ar/class-diagram-ar.puml](ar/class-diagram-ar.puml) | Class | PlantUML | **النسخة العربية** المختصرة: الكيانات، الطلب العام، طبقة Repository |
+| [state-request.mmd](state-request.mmd) | State | Mermaid | دورة حياة الطلب |
+| [exports/](exports/) | PNG + PDF | — | الصور المصدّرة للمخططات العربية الثلاثة + `UNI_GUIDE-diagrams.pdf` |
 | `_style.iuml` | — | PlantUML | ألوان وخطوط مشتركة من [نظام التصميم](../13-design-system.md)، تستدعيها ملفات Use Case والكلاسات بـ `!include` |
 
 ---
@@ -128,7 +133,24 @@
 - ملفات `.mmd`: تُعرض في GitHub عند لصقها داخل كتلة ` ```mermaid `، أو في [mermaid.live](https://mermaid.live).
 - ملفات `.puml`: إضافة **PlantUML** في VS Code (`Alt+D` للمعاينة)، وتحتاج Java.
 
-**التصدير إلى PNG / SVG للتقرير** (من جذر المشروع):
+**التصدير الجاهز (الطريقة المعتمدة):** السكربت [`tool/export_diagrams.py`](../../tool/export_diagrams.py) يجمع كل مخططات `.puml` و`.mmd` وكتل `mermaid` داخل `docs/**/*.md`، ويحوّلها إلى PNG بخلفية بيضاء عبر خدمة [Kroki](https://kroki.io)، فلا يحتاج Java ولا Chrome.
+- **الوضع الافتراضي (`--essential`):** المخططات العربية الثلاثة الأساسية (Use Case، ERD، Class) في `exports/`، و[`exports/UNI_GUIDE-diagrams.pdf`](exports/UNI_GUIDE-diagrams.pdf). يحتوي الـ PDF صفحة غلاف، وفهرساً، وصفحة لكل مخطط مع عنوانه ووصف عربي قصير.
+- **`--all`:** كل مخططات المشروع (أكثر من 40) في `exports/all/`. هذا المجلد مستثنى في `.gitignore` ويُولَّد عند الحاجة.
+
+```bash
+python -m venv tool/.venv
+tool/.venv/Scripts/pip install -r tool/requirements.txt       # Windows (على Linux/macOS: tool/.venv/bin/…)
+tool/.venv/Scripts/python tool/export_diagrams.py              # المخططات الأساسية + PDF
+tool/.venv/Scripts/python tool/export_diagrams.py --all        # كل المخططات إلى exports/all/
+tool/.venv/Scripts/python tool/export_diagrams.py --only erd   # مخطط واحد (regex على الاسم)
+```
+
+- PlantUML يُصدَّر بدقة `dpi 200`. إذا تجاوز المخطط حد 4096 بكسل (حد PlantUML، وبعده يُقصّ)، يخفض السكربت الدقة تلقائياً.
+- كتل `mermaid` المكررة حرفياً (مثل ERD في 05) لا تُصدَّر مرتين.
+- إذا فشل مخطط، يكمل السكربت الباقي ويطبع اسمه وسبب الخطأ.
+- **ملاحظة:** السكربت يرسل نص المخططات إلى kroki.io، وهي خدمة خارجية عامة. لا تضع فيها بيانات حساسة.
+
+**التصدير يدوياً بالأدوات المحلية** (من جذر المشروع):
 
 ```bash
 # PlantUML — يحتاج Java 17 و plantuml.jar و Graphviz

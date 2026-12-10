@@ -72,3 +72,6 @@ __pycache__/
 venv/
 .envrc
 .pypirc
+
+# Full diagram export (regenerate with: python tool/export_diagrams.py --all)
+docs/diagrams/exports/all/

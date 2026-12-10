@@ -1,0 +1,4 @@
+# tool/export_diagrams.py — optional extras (PNG export itself needs only the standard library)
+pillow
+fpdf2
+uharfbuzz

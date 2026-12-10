@@ -1,0 +1,20 @@
+---
+title: "UNI_GUIDE — State Machine: One-Window Request"
+---
+stateDiagram-v2
+    %% Source: docs/05-data-model.md §5.1, docs/08-features/one-window-requests.md §5–6
+    %% Same lifecycle for every request type (makeupSession, practicalRetake, future types)
+    [*] --> submitted : Student submits<br/>(eligibility checked, reference OW-YYYY-NNNNNN)
+    submitted --> underReview : Admin starts review<br/>(Mock Admin in MVP)
+    submitted --> cancelled : Student cancels<br/>(pending decision Q-02)
+    underReview --> approved : Admin approves<br/>(optional note)
+    underReview --> rejected : Admin rejects<br/>(note required)
+    approved --> [*]
+    rejected --> [*]
+    cancelled --> [*]
+
+    note right of underReview
+        Every transition is appended to statusHistory
+        and sends a requestStatusChanged notification.
+        Any other transition → REQUEST_INVALID_TRANSITION
+    end note
