@@ -114,9 +114,11 @@ entity "requests    الطلبات" as requests {
   F(type,practicalRetake)
   FK(studentId,int)
   FK(courseId,int)
+  F(reason,String)
   F(payload,Json)
   F(status,String)
   F(decisionNote,String?)
+  F(submittedAt,DateTime)
 }
 
 entity "notifications    الإشعارات" as notifications {

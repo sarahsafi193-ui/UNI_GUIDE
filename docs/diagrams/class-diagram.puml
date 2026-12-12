@@ -58,6 +58,7 @@ class StudentRequest <<الطلب>> {
   referenceNumber : String
   reason : String
   status : RequestStatus
+  submittedAt : DateTime
 }
 abstract class RequestPayload <<حقول نوع الطلب>>
 class PracticalRetakePayload <<إعادة العملي>> {
