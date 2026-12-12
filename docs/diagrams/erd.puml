@@ -48,7 +48,6 @@ entity "courses    المواد" as courses {
   FK(departmentId,int)
   FK(doctorId,int)
   F(hasPractical,bool)
-  F(creditHours,int)
 }
 
 entity "practical_sections    الفئات العملية" as sections {
