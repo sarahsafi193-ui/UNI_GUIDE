@@ -35,22 +35,21 @@ D -- EnterPrac
 D -- EnterTheory
 D -- Approve
 D -- Publish
-D -- Transfer
 
-' المعيد (جلسات العملي وعلامات العملي لفئاته فقط)
+' المعيد (جلسات العملي وعلامات العملي ونقل الطلاب بين الفئات)
 T -- Login
 T -- Open
 T -- Manual
 T -- Reports
 T -- EnterPrac
 T -- SubmitPrac
+T -- Transfer
 
 ' الإدارة (يمين): عمود حالاتها على اليمين كما في النمط المرجعي
 Login -[hidden]- Process
 Login -[hidden]- Deadline
 Login -- A
 Process -- A
-Transfer -- A
 Deadline -- A
 
 EnterPrac <.[#C9A24A]. Import : <<extend>>
