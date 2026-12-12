@@ -13,95 +13,95 @@ skinparam ranksep 60
 !define F(n,t) n  <size:10><color:#8C99AA>t</color></size>
 
 entity "departments    الأقسام" as departments {
-  PK(id,String)
+  PK(id,int)
   F(code,UQ String)
   F(nameAr,String)
 }
 
 entity "students    الطلاب" as students {
-  PK(id,String)
+  PK(id,int)
   F(universityId,UQ String)
   F(fullName,String)
-  FK(departmentId,String)
+  FK(departmentId,int)
   F(studyYear,int)
 }
 
 entity "doctors    الدكاترة" as doctors {
-  PK(id,String)
+  PK(id,int)
   F(employeeId,UQ String)
   F(fullName,String)
-  FK(departmentId,String)
+  FK(departmentId,int)
   F(academicTitle,String)
 }
 
 entity "teaching_assistants    المعيدون" as tas {
-  PK(id,String)
+  PK(id,int)
   F(employeeId,UQ String)
   F(fullName,String)
-  FK(departmentId,String)
+  FK(departmentId,int)
 }
 
 entity "courses    المواد" as courses {
-  PK(id,String)
+  PK(id,int)
   F(code,UQ String)
   F(nameAr,String)
-  FK(departmentId,String)
-  FK(doctorId,String)
+  FK(departmentId,int)
+  FK(doctorId,int)
   F(hasPractical,bool)
   F(creditHours,int)
 }
 
 entity "practical_sections    الفئات العملية" as sections {
-  PK(id,String)
-  FK(courseId,String)
-  FK(teachingAssistantId,String?)
+  PK(id,int)
+  FK(courseId,int)
+  FK(teachingAssistantId,int?)
   F(code,String)
   F(capacity,int)
 }
 
 entity "enrollments    التسجيل" as enrollments {
-  PK(id,String)
-  FK(studentId,String)
-  FK(courseId,String)
-  FK(practicalSectionId,String?)
+  PK(id,int)
+  FK(studentId,int)
+  FK(courseId,int)
+  FK(practicalSectionId,int?)
   F(academicYear,String)
   F(semester,int)
   F(status,active|completed|dropped)
 }
 
 entity "section_transfers    النقل بين الفئات" as transfers {
-  PK(id,String)
-  FK(enrollmentId,String)
-  FK(fromSectionId,String)
-  FK(toSectionId,String)
-  F(transferredById,String)
+  PK(id,int)
+  FK(enrollmentId,int)
+  FK(fromSectionId,int)
+  FK(toSectionId,int)
+  F(transferredById,int)
   F(transferredAt,DateTime)
   F(reason,String)
 }
 
 entity "attendance_sessions    جلسات الحضور" as sessions {
-  PK(id,String)
-  FK(courseId,String)
-  FK(practicalSectionId,String?)
+  PK(id,int)
+  FK(courseId,int)
+  FK(practicalSectionId,int?)
   F(type,lecture|practical)
-  F(conductorId,String)
+  F(conductorId,int)
   F(qrNonce,String)
   F(qrExpiresAt,DateTime)
   F(status,open|closed|cancelled)
 }
 
 entity "attendance_records    سجل الحضور" as records {
-  PK(id,String)
-  FK(sessionId,String)
-  FK(studentId,String)
+  PK(id,int)
+  FK(sessionId,int)
+  FK(studentId,int)
   F(status,present|absent)
   F(method,qr|manual|system)
   F(recordedAt,DateTime)
 }
 
 entity "grades    العلامات" as grades {
-  PK(id,String)
-  FK(enrollmentId,UQ String)
+  PK(id,int)
+  FK(enrollmentId,UQ int)
   F(practicalMark,int?)
   F(theoryMark,int?)
   F(totalMark,int?)
@@ -110,19 +110,19 @@ entity "grades    العلامات" as grades {
 }
 
 entity "requests    الطلبات" as requests {
-  PK(id,String)
+  PK(id,int)
   F(referenceNumber,UQ String)
   F(type,practicalRetake)
-  FK(studentId,String)
-  FK(courseId,String)
+  FK(studentId,int)
+  FK(courseId,int)
   F(payload,Json)
   F(status,String)
   F(decisionNote,String?)
 }
 
 entity "notifications    الإشعارات" as notifications {
-  PK(id,String)
-  F(userId,String)
+  PK(id,int)
+  F(userId,int)
   F(type,String)
   F(title,String)
   F(isRead,bool)

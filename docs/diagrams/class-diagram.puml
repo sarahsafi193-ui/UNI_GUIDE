@@ -8,7 +8,7 @@ skinparam nodesep 45
 skinparam ranksep 55
 
 abstract class StaffMember <<عضو هيئة تدريسية>> {
-  id : String
+  id : int
   employeeId : String
   fullName : String
 }
@@ -19,18 +19,18 @@ class TeachingAssistant <<المعيد>> {
   position : String
 }
 class Student <<الطالب>> {
-  id : String
+  id : int
   universityId : String
   fullName : String
   studyYear : int
 }
 class Course <<المادة>> {
-  id : String
+  id : int
   code : String
   hasPractical : bool
 }
 class PracticalSection <<الفئة العملية>> {
-  id : String
+  id : int
   code : String
   capacity : int
 }
@@ -61,7 +61,7 @@ class StudentRequest <<الطلب>> {
 }
 abstract class RequestPayload <<حقول نوع الطلب>>
 class PracticalRetakePayload <<إعادة العملي>> {
-  enrollmentId : String
+  enrollmentId : int
   retakeReason : RetakeReason
 }
 
