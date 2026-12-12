@@ -56,13 +56,13 @@ CORE: list[tuple[str, str, str]] = [
 # The supervisor package: (source in docs/diagrams, output name, page title, short Arabic description). Max 10.
 ESSENTIAL: list[tuple[str, str, str, str]] = [
     ("use-case-student.puml", "use-case-student", "مخطط حالات الاستخدام — الطالب",
-     "ما يفعله الطالب: الطلبات بنوعيها، تسجيل الحضور بمسح QR، سجل الحضور والعلامات المنشورة."),
+     "ما يفعله الطالب: طلب إعادة العملي، تسجيل الحضور بمسح QR، سجل الحضور والعلامات المنشورة."),
     ("use-case-staff.puml", "use-case-staff", "مخطط حالات الاستخدام — الدكتور والمعيد والإدارة",
      "الحضور والعلامات للدكتور والمعيد، واعتماد العملي ونشر العلامات، ومهام الإدارة المستقبلية."),
     ("erd.puml", "erd", "مخطط الكيانات والعلاقات (ERD)",
      "الجداول الأساسية وحقولها المهمة ومفاتيحها، وتعدد العلاقات بينها."),
     ("class-diagram.puml", "class-diagram", "مخطط الكلاسات (Class Diagram)",
-     "كلاسات المجال وعلاقاتها، وأنواع الطلب، ونمط Repository بتطبيقي Mock وApi."),
+     "كلاسات المجال وعلاقاتها، ونوع الطلب (إعادة العملي)، ونمط Repository بتطبيقي Mock وApi."),
 ]
 
 MERMAID_KINDS = {

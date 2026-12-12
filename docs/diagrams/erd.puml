@@ -112,7 +112,7 @@ entity "grades    العلامات" as grades {
 entity "requests    الطلبات" as requests {
   PK(id,String)
   F(referenceNumber,UQ String)
-  F(type,makeupSession|practicalRetake)
+  F(type,practicalRetake)
   FK(studentId,String)
   FK(courseId,String)
   F(payload,Json)

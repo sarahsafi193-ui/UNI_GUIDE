@@ -12,7 +12,6 @@ rectangle "الطالب – نظام Uni Guide" {
   usecase "تسجيل الدخول" as Login
   usecase "عرض الملف الشخصي والمواد" as Profile
   usecase "تقديم طلب (النافذة الواحدة)" as Submit #F3E6C4
-  usecase "طلب جلسة تعويضية" as Makeup
   usecase "طلب إعادة العملي" as Retake
   usecase "التحقق من أهلية الطلب" as Elig
   usecase "إرفاق ملف" as Attach
@@ -34,7 +33,6 @@ S -- Grades
 S -- Notifs
 Notifs -- N
 
-Submit <|-- Makeup
 Submit <|-- Retake
 Submit .[#C9A24A].> Elig : <<include>>
 Submit <.[#C9A24A]. Attach : <<extend>>

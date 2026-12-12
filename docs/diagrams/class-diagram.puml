@@ -60,10 +60,6 @@ class StudentRequest <<الطلب>> {
   status : RequestStatus
 }
 abstract class RequestPayload <<حقول نوع الطلب>>
-class MakeupSessionPayload <<جلسة تعويضية>> {
-  sessionId : String
-  missedOn : Date
-}
 class PracticalRetakePayload <<إعادة العملي>> {
   enrollmentId : String
   retakeReason : RetakeReason
@@ -80,7 +76,6 @@ class ApiAttendanceRepository <<الخادم لاحقاً>>
 ' ---------- الوراثة ----------
 StaffMember <|-- Doctor
 StaffMember <|-- TeachingAssistant
-RequestPayload <|-- MakeupSessionPayload
 RequestPayload <|-- PracticalRetakePayload
 AttendanceRepository <|.. MockAttendanceRepository
 AttendanceRepository <|.. ApiAttendanceRepository
