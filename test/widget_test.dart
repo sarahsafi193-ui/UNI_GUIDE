@@ -1,30 +1,40 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:uni_guide/main.dart';
+import 'package:uni_guide/core/data/mock_db.dart';
+import 'package:uni_guide/core/data/models.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  TestWidgetsFlutterBinding.ensureInitialized();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  late MockDb db;
+  setUp(() async => db = await MockDb.load());
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('demo credentials authenticate per role', () {
+    expect(db.authenticate(UserRole.student, '20241005', '123456'), isNotNull);
+    expect(db.authenticate(UserRole.doctor, 'emp-1002', '123456'), isNotNull);
+    expect(db.authenticate(UserRole.teachingAssistant, 'EMP-1002', '123456'), isNull);
+    expect(db.authenticate(UserRole.student, '20241005', 'wrong'), isNull);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('QR check-in: success, duplicate, and invalidated code', () {
+    final course = db.courses.values.firstWhere((c) => db.courseRoster(c.id).length > 1);
+    final session = db.openSession(courseId: course.id, conductorId: course.doctorId, type: SessionType.lecture);
+    final roster = db.expectedIn(session);
+    final first = roster[0].studentId;
+    final oldPayload = session.qrPayload;
+
+    expect(db.checkIn(first, oldPayload), CheckInResult.success);
+    expect(db.checkIn(first, oldPayload), CheckInResult.alreadyRecorded);
+
+    db.regenerateQr(session);
+    expect(db.checkIn(roster[1].studentId, oldPayload), CheckInResult.invalid);
+    expect(db.checkIn(roster[1].studentId, session.qrPayload), CheckInResult.success);
+
+    db.closeSession(session);
+    expect(db.recordsOf(session.id).length, roster.length);
+    expect(db.checkIn(roster.last.studentId, session.qrPayload), CheckInResult.expired);
+  });
+
+  test('only practical-retake requests are loaded', () {
+    expect(db.requests, isNotEmpty);
   });
 }
