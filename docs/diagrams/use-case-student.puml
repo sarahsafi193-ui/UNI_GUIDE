@@ -1,64 +1,42 @@
 @startuml use-case-student
-' Source: 03 §3, 04 Epics 1–5 (US-01, US-03, US-04, US-10..14, US-16, US-22, US-24, US-43)
-title UNI_GUIDE — Use Cases: Student
+' مخطط حالات الاستخدام — الطالب. المصدر: 03 الأدوار والصلاحيات، 04 قصص المستخدم
 left to right direction
 !include _style.iuml
+skinparam nodesep 14
+skinparam ranksep 110
 
-actor "Student" as S
-actor "Notification\nService" as N <<system>>
+actor "الطالب\n<size:10><color:#6B778A>مسجّل في مواد الفصل</color></size>" as S
+actor "نظام الإشعارات\n<size:10><color:#6B778A>محلي الآن، FCM لاحقاً</color></size>" as N
 
-rectangle "UNI_GUIDE" {
-  usecase "Log In\n(university ID)" as Login
-  usecase "View Profile, Courses\n& Practical Section" as Profile
-
-  package "One-Window Requests" {
-    usecase "Submit Request" as Submit
-    usecase "Submit Make-up\nSession Request" as Makeup
-    usecase "Submit Practical\nRetake Request" as Retake
-    usecase "Select Missed Practical Session\n(within 14 days, own section at that date)" as PickSession
-    usecase "Select Eligible Enrollment\n(course + term)" as PickEnr
-    usecase "Check Eligibility\n(type settings)" as Elig
-    usecase "Attach File" as Attach
-    usecase "Track Request Status\n(timeline)" as Track
-    usecase "Cancel Request\n(Q-02 pending)" as Cancel
-  }
-
-  package "Attendance" {
-    usecase "Scan QR to Check In" as Scan
-    usecase "Validate QR\n(open, not expired, current nonce,\nin roster, not duplicate)" as Validate
-    usecase "View Attendance History" as History
-    usecase "View Absence Rate\n(per course, warning at limit)" as Absence
-  }
-
-  package "Grades" {
-    usecase "View Published Grades\n(by year & term)" as ViewGrades
-  }
-
-  usecase "Receive Notifications" as Notifs
+rectangle "الطالب – نظام Uni Guide" {
+  usecase "تسجيل الدخول" as Login
+  usecase "عرض الملف الشخصي والمواد" as Profile
+  usecase "تقديم طلب (النافذة الواحدة)" as Submit #F3E6C4
+  usecase "طلب جلسة تعويضية" as Makeup
+  usecase "طلب إعادة العملي" as Retake
+  usecase "التحقق من أهلية الطلب" as Elig
+  usecase "إرفاق ملف" as Attach
+  usecase "متابعة حالة الطلب" as Track
+  usecase "تسجيل الحضور بمسح QR" as Scan #F3E6C4
+  usecase "التحقق من صلاحية الرمز" as Validate
+  usecase "عرض سجل الحضور ونسبة الغياب" as Absence
+  usecase "عرض العلامات المنشورة" as Grades
+  usecase "استلام الإشعارات" as Notifs
 }
 
-S --> Login
-S --> Profile
-S --> Submit
-S --> Track
-S --> Scan
-S --> History
-S --> Absence
-S --> ViewGrades
-S --> Notifs
-Notifs <-- N
+S -- Login
+S -- Profile
+S -- Submit
+S -- Track
+S -- Scan
+S -- Absence
+S -- Grades
+S -- Notifs
+Notifs -- N
 
 Submit <|-- Makeup
 Submit <|-- Retake
-Makeup ..> PickSession : <<include>>
-Retake ..> PickEnr : <<include>>
-Submit ..> Elig : <<include>>
-Attach .> Submit : <<extend>>
-Cancel .> Track : <<extend>>\n[status = submitted]
-Scan ..> Validate : <<include>>
-
-note right of ViewGrades
-  Only grades with status = published;
-  drafts are never visible (FR-47)
-end note
+Submit .[#C9A24A].> Elig : <<include>>
+Submit <.[#C9A24A]. Attach : <<extend>>
+Scan .[#C9A24A].> Validate : <<include>>
 @enduml

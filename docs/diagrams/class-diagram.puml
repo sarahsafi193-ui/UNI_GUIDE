@@ -1,402 +1,108 @@
 @startuml class-diagram
-' Source: docs/05-data-model.md (entities), docs/06-architecture.md §5 (repositories),
-'         docs/08-features/one-window-requests.md (generic request), docs/03 (permissions)
-title UNI_GUIDE — Class Diagram (Domain Entities & Repository Layer)
-
+' مخطط الكلاسات (مبسّط) — المصدر: 05 نموذج البيانات، 06 المعمارية، 08 one-window-requests
+' أسماء الكلاسات والحقول كما في الكود (Dart)، والاسم العربي فوق كل كلاس.
 !include _style.iuml
 hide empty members
-skinparam packageStyle folder
-skinparam nodesep 40
-skinparam ranksep 50
+hide circle
+skinparam nodesep 45
+skinparam ranksep 55
 
-' =====================================================================
-package "domain / entities" {
-
-  enum UserRole {
-    student
-    doctor
-    teachingAssistant
-    admin
-  }
-  enum SessionType {
-    lecture
-    practical
-  }
-  enum RequestStatus {
-    submitted
-    underReview
-    approved
-    rejected
-    cancelled
-  }
-  enum PracticalApprovalStatus {
-    draft
-    pendingApproval
-    approved
-    returned
-  }
-  enum GradeStatus {
-    draft
-    published
-  }
-
-  class AcademicTerm <<value object>> {
-    +academicYear : String
-    +semester : int
-  }
-
-  class AppUser {
-    +id : String
-    +role : UserRole
-    +loginId : String
-    +displayName : String
-    +permissions : Set<Permission>
-    +can(p : Permission) : bool
-  }
-
-  class Department {
-    +id : String
-    +code : String
-    +nameAr : String
-    +nameEn : String
-  }
-
-  class Student {
-    +id : String
-    +universityId : String
-    +fullName : String
-    +departmentId : String
-    +studyYear : int
-    +status : StudentStatus
-  }
-
-  abstract class StaffMember {
-    +id : String
-    +employeeId : String
-    +fullName : String
-    +departmentId : String
-  }
-  class Doctor {
-    +academicTitle : AcademicTitle
-  }
-  class TeachingAssistant {
-    +position : TaPosition
-  }
-
-  class Course {
-    +id : String
-    +code : String
-    +nameAr : String
-    +studyYear : int
-    +semester : int
-    +creditHours : int
-    +hasPractical : bool
-    +practicalMaxMark : int
-    +theoryMaxMark : int
-    +doctorId : String
-  }
-
-  class PracticalSection {
-    +id : String
-    +courseId : String
-    +term : AcademicTerm
-    +code : String
-    +teachingAssistantId : String?
-    +capacity : int
-    +effectiveInstructorId(c : Course) : String
-  }
-
-  class Enrollment {
-    +id : String
-    +studentId : String
-    +courseId : String
-    +term : AcademicTerm
-    +status : EnrollmentStatus
-    +practicalSectionId : String?
-  }
-
-  class SectionTransfer {
-    +id : String
-    +enrollmentId : String
-    +fromSectionId : String
-    +toSectionId : String
-    +transferredById : String
-    +transferredByRole : UserRole
-    +transferredAt : DateTime
-    +reason : String
-  }
-
-  class AttendanceSession {
-    +id : String
-    +courseId : String
-    +practicalSectionId : String?
-    +type : SessionType
-    +conductorId : String
-    +conductorRole : UserRole
-    +qrNonce : String
-    +qrExpiresAt : DateTime
-    +status : SessionStatus
-    +isQrValid(now : DateTime) : bool
-  }
-
-  class AttendanceRecord {
-    +id : String
-    +sessionId : String
-    +studentId : String
-    +practicalSectionId : String? <<snapshot>>
-    +status : AttendanceStatus
-    +method : AttendanceMethod
-    +recordedAt : DateTime
-  }
-
-  class GradeEntry {
-    +id : String
-    +enrollmentId : String
-    +practicalSectionId : String?
-    +practicalMark : int?
-    +theoryMark : int?
-    +totalMark : int?
-    +result : GradeResult?
-    +status : GradeStatus
-    +practicalApprovalStatus : PracticalApprovalStatus?
-    +practicalReviewNote : String?
-    +canPublish() : bool
-  }
-
-  class TermGradingDeadline {
-    +term : AcademicTerm
-    +approvalDeadline : DateTime
-    +source : DeadlineSource
-    +isOverdue(now : DateTime) : bool
-  }
-
-  class StudentRequest {
-    +id : String
-    +referenceNumber : String
-    +type : RequestTypeKey
-    +studentId : String
-    +courseId : String?
-    +reason : String
-    +payload : RequestPayload
-    +attachments : List<Attachment>
-    +status : RequestStatus
-    +decisionNote : String?
-    +statusHistory : List<RequestStatusChange>
-  }
-  class RequestStatusChange {
-    +status : RequestStatus
-    +at : DateTime
-    +byUserId : String
-    +byRole : UserRole
-    +note : String?
-  }
-  class Attachment {
-    +id : String
-    +fileName : String
-    +mimeType : String
-    +sizeBytes : int
-  }
-
-  class AppNotification {
-    +id : String
-    +userId : String
-    +type : NotificationType
-    +refType : String?
-    +refId : String?
-    +isRead : bool
-  }
+abstract class StaffMember <<عضو هيئة تدريسية>> {
+  id : String
+  employeeId : String
+  fullName : String
+}
+class Doctor <<الدكتور>> {
+  academicTitle : String
+}
+class TeachingAssistant <<المعيد>> {
+  position : String
+}
+class Student <<الطالب>> {
+  id : String
+  universityId : String
+  fullName : String
+  studyYear : int
+}
+class Course <<المادة>> {
+  id : String
+  code : String
+  hasPractical : bool
+}
+class PracticalSection <<الفئة العملية>> {
+  id : String
+  code : String
+  capacity : int
+}
+class Enrollment <<التسجيل>> {
+  term : AcademicTerm
+  status : EnrollmentStatus
+}
+class AttendanceSession <<جلسة الحضور>> {
+  type : SessionType
+  qrExpiresAt : DateTime
+  status : SessionStatus
+  isQrValid(now) : bool
+}
+class AttendanceRecord <<سجل الحضور>> {
+  status : AttendanceStatus
+  method : AttendanceMethod
+}
+class GradeEntry <<العلامة>> {
+  practicalMark : int?
+  theoryMark : int?
+  status : GradeStatus
+  canPublish() : bool
+}
+class StudentRequest <<الطلب>> {
+  referenceNumber : String
+  reason : String
+  status : RequestStatus
+}
+abstract class RequestPayload <<حقول نوع الطلب>>
+class MakeupSessionPayload <<جلسة تعويضية>> {
+  sessionId : String
+  missedOn : Date
+}
+class PracticalRetakePayload <<إعادة العملي>> {
+  enrollmentId : String
+  retakeReason : RetakeReason
 }
 
-' =====================================================================
-package "domain / generic requests" {
-  abstract class RequestPayload <<sealed>> {
-    +toJson() : Map
-  }
-  class MakeupSessionPayload {
-    +sessionId : String
-    +practicalSectionId : String
-    +missedOn : Date
-  }
-  class PracticalRetakePayload {
-    +enrollmentId : String
-    +term : AcademicTerm
-    +retakeReason : RetakeReason
-    +practicalMarkAtRequest : int
-  }
-  class UnknownPayload {
-    +raw : Map
-  }
-
-  interface "EligibilityRule<P>" as EligibilityRule {
-    +check(s : Student, payload : P, ctx : RequestContext) : EligibilityResult
-  }
-  class MakeupSessionRule {
-    deadlineDays = 14 (AppConfig)
-  }
-  class PracticalRetakeRule {
-    submissionWindow, allowImprovement (AppConfig)
-  }
-
-  class RequestTypeDefinition {
-    +key : RequestTypeKey
-    +target : RequestTarget
-    +codec : PayloadCodec
-    +rule : EligibilityRule
-  }
-  class RequestTypeRegistry {
-    +of(key : RequestTypeKey) : RequestTypeDefinition
-  }
+interface AttendanceRepository <<واجهة>> {
+  openSession(input) : AttendanceSession
+  checkIn(qr) : CheckInResult
+  closeSession(id) : SessionSummary
 }
+class MockAttendanceRepository <<بيانات تجريبية>>
+class ApiAttendanceRepository <<الخادم لاحقاً>>
 
-' =====================================================================
-package "domain / policies" {
-  class SessionPolicy {
-    +canOpen(user : AppUser, type : SessionType, section : PracticalSection?) : bool
-  }
-  class GradingDeadlinePolicy {
-    +isOverdue(course : Course, now : DateTime) : bool
-    +doctorsToRemind(now : DateTime) : Set<String>
-    +assistantsToRemind(now : DateTime) : Set<String>
-  }
-  class AttendanceCalculator {
-    +absenceRatio(records : List<AttendanceRecord>) : double
-  }
-}
-
-' =====================================================================
-package "domain / repositories (interfaces)" {
-  interface AuthRepository {
-    +login(role, loginId, password) : AuthSession
-    +restoreSession() : AuthSession?
-    +logout()
-  }
-  interface AcademicRepository {
-    +getMyEnrollments(term?) : List<CourseEnrollment>
-    +getMyTaughtCourses(term?) : List<Course>
-    +getCourseStudents(courseId, term) : List<Student>
-    +getCurrentTerm() : AcademicTerm
-  }
-  interface SectionsRepository {
-    +getMySections(term?) : List<PracticalSection>
-    +getSectionStudents(sectionId) : List<Student>
-    +transferStudent(enrollmentId, toSectionId, reason, expectedFromSectionId) : SectionTransfer
-    +getCourseTransfers(courseId, term) : List<SectionTransfer>
-  }
-  interface RequestsRepository {
-    +getMakeupEligibleSessions() : List<MakeupEligibleSession>
-    +getPracticalRetakeEligibleEnrollments() : List<RetakeEligibleEnrollment>
-    +submitRequest(draft : NewRequest) : StudentRequest
-    +cancelRequest(id) : StudentRequest
-    +watchRequest(id) : Stream<StudentRequest>
-    +changeStatus(id, to : RequestStatus, note?) : StudentRequest
-  }
-  interface AttendanceRepository {
-    +openSession(input : OpenSessionInput) : AttendanceSession
-    +regenerateQr(sessionId) : AttendanceSession
-    +closeSession(sessionId) : SessionSummary
-    +watchSession(sessionId) : Stream<LiveSessionState>
-    +checkIn(payload : QrPayload) : CheckInResult
-    +setStudentAttendance(sessionId, studentId, status, note?) : AttendanceRecord
-    +getMyAttendance(courseId?) : List<AttendanceRecord>
-  }
-  interface GradesRepository {
-    +saveDraft(courseId, term, changes) : GradeSheet
-    +savePracticalDraft(sectionId, changes) : SectionGradeSheet
-    +submitPracticalForApproval(sectionId, entryIds?) : int
-    +approvePractical(sectionId, entryIds) : int
-    +returnPractical(sectionId, entryIds, note) : int
-    +publish(courseId, term, entryIds?) : GradeSheet
-    +getMyPublishedGrades() : List<GradeEntry>
-  }
-  interface NotificationsRepository {
-    +watchMyNotifications() : Stream<List<AppNotification>>
-    +markAsRead(id)
-  }
-  interface ConfigRepository {
-    +getConfig() : AppConfig
-    +getGradingDeadline(term) : TermGradingDeadline
-  }
-}
-
-' =====================================================================
-package "data (implementations)" {
-  class "Mock*Repository\n(Auth, Academic, Sections, Requests,\nAttendance, Grades, Notifications, Config)" as MockRepos
-  class "Api*Repository\n(same 8 interfaces)" as ApiRepos
-  class MockDatabase {
-    +load()
-    +persist()
-    +reset()
-    +transaction(fn)
-  }
-  class ApiClient <<Dio>>
-  class DeadlineReminderService {
-    +runDueReminders(now : DateTime)
-  }
-}
-
-note top of MockRepos
-  Chosen per Riverpod provider by
-  --dart-define=DATA_SOURCE=mock|api.
-  Mock applies the same business rules
-  and errors as the future server.
-end note
-
-' ---------------- Entity relationships ----------------
+' ---------- الوراثة ----------
 StaffMember <|-- Doctor
 StaffMember <|-- TeachingAssistant
-Department "1" o-- "*" Student
-Department "1" o-- "*" StaffMember
-Department "1" o-- "*" Course
-Doctor "1" --> "*" Course : responsible for
-Course "1" *-- "*" PracticalSection
-TeachingAssistant "0..1" --> "*" PracticalSection : teaches
-Student "1" --> "*" Enrollment
-Course "1" --> "*" Enrollment
-PracticalSection "0..1" --> "*" Enrollment : current section
-Enrollment "1" --> "*" SectionTransfer : history
-Enrollment "1" --> "0..1" GradeEntry
-Course "1" --> "*" AttendanceSession
-PracticalSection "0..1" --> "*" AttendanceSession
-StaffMember "1" --> "*" AttendanceSession : conductor
-AttendanceSession "1" *-- "*" AttendanceRecord
-AttendanceRecord "*" --> "0..1" PracticalSection : recorded in
-Student "1" --> "*" StudentRequest
-StudentRequest "1" *-- "1..*" RequestStatusChange
-StudentRequest "1" *-- "*" Attachment
-StudentRequest "1" *-- "1" RequestPayload
-GradeEntry ..> TermGradingDeadline : overdue measured against
-AppUser ..> UserRole
-
-' ---------------- Generic requests ----------------
 RequestPayload <|-- MakeupSessionPayload
 RequestPayload <|-- PracticalRetakePayload
-RequestPayload <|-- UnknownPayload
-EligibilityRule <|.. MakeupSessionRule
-EligibilityRule <|.. PracticalRetakeRule
-RequestTypeRegistry "1" *-- "*" RequestTypeDefinition
-RequestTypeDefinition --> EligibilityRule
-MakeupSessionPayload ..> AttendanceSession : sessionId
-PracticalRetakePayload ..> Enrollment : enrollmentId
+AttendanceRepository <|.. MockAttendanceRepository
+AttendanceRepository <|.. ApiAttendanceRepository
 
-' ---------------- Layers ----------------
-MockRepos ..|> RequestsRepository : implements all 8
-ApiRepos ..|> RequestsRepository : implements all 8
-MockRepos --> MockDatabase
-ApiRepos --> ApiClient
-MockRepos ..> SessionPolicy
-MockRepos ..> RequestTypeRegistry
-DeadlineReminderService --> GradingDeadlinePolicy
-DeadlineReminderService --> ConfigRepository
-DeadlineReminderService --> NotificationsRepository
+' ---------- الارتباطات ----------
+Doctor "1" --> "*" Course : مسؤول عن
+Course "1" *-- "*" PracticalSection
+TeachingAssistant "0..1" --> "*" PracticalSection : يدرّس
+Student "1" --> "*" Enrollment
+Enrollment "*" --> "1" Course
+Enrollment "*" --> "0..1" PracticalSection : فئته
+Enrollment "1" --> "0..1" GradeEntry
+Course "1" --> "*" AttendanceSession
+AttendanceSession "*" --> "1" StaffMember : يديرها
+AttendanceSession "1" *-- "*" AttendanceRecord
+AttendanceRecord "*" --> "1" Student
+Student "1" --> "*" StudentRequest : يقدّم
+StudentRequest "1" *-- "1" RequestPayload
+AttendanceRepository ..> AttendanceSession
 
-' ---------------- Layout only (hidden links keep the diagram compact) ----------------
-AuthRepository -[hidden]down- AcademicRepository
-AcademicRepository -[hidden]down- SectionsRepository
-SectionsRepository -[hidden]down- ConfigRepository
-RequestsRepository -[hidden]down- AttendanceRepository
-AttendanceRepository -[hidden]down- GradesRepository
-GradesRepository -[hidden]down- NotificationsRepository
-SessionPolicy -[hidden]down- GradingDeadlinePolicy
-GradingDeadlinePolicy -[hidden]down- AttendanceCalculator
-MockDatabase -[hidden]down- ApiClient
+note bottom of MockAttendanceRepository
+  يتكرر هذا النمط في كل الـ Repositories
+  واجهة + تطبيق Mock + تطبيق Api
+end note
 @enduml

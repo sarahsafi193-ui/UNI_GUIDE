@@ -1,0 +1,57 @@
+@startuml use-case-staff
+' مخطط حالات الاستخدام — الدكتور والمعيد والإدارة. المصدر: 03 الأدوار والصلاحيات، 04 قصص المستخدم
+left to right direction
+!include _style.iuml
+skinparam nodesep 14
+skinparam ranksep 120
+
+actor "الدكتور\n<size:10><color:#6B778A>مسؤول المادة</color></size>" as D
+actor "المعيد\n<size:10><color:#6B778A>مشرف العملي لفئاته</color></size>" as T
+
+rectangle "الدكتور والمعيد والإدارة – نظام Uni Guide" {
+  usecase "تسجيل الدخول" as Login #F3E6C4
+  usecase "فتح جلسة حضور وعرض رمز QR" as Open
+  usecase "تعديل الحضور يدوياً" as Manual
+  usecase "عرض تقارير الحضور" as Reports
+  usecase "إدخال علامات العملي" as EnterPrac
+  usecase "استيراد العلامات من ملف" as Import
+  usecase "إرسال العملي للاعتماد" as SubmitPrac
+  usecase "إدخال علامات النظري" as EnterTheory
+  usecase "اعتماد / إرجاع علامات العملي" as Approve
+  usecase "نشر العلامات" as Publish
+  usecase "نقل طالب بين الفئات" as Transfer
+  usecase "معالجة طلبات الطلاب" as Process #F4F5F7;line:8C99AA;text:6B778A
+  usecase "تحديد موعد اعتماد العلامات" as Deadline #F4F5F7;line:8C99AA;text:6B778A
+}
+
+actor "الإدارة\n<size:10><color:#6B778A>شؤون الطلاب (مستقبلي)</color></size>" as A #FFFFFF;line:8C99AA
+
+' الدكتور
+D -- Login
+D -- Open
+D -- Manual
+D -- Reports
+D -- EnterPrac
+D -- EnterTheory
+D -- Approve
+D -- Publish
+D -- Transfer
+
+' المعيد (جلسات العملي وعلامات العملي لفئاته فقط)
+T -- Login
+T -- Open
+T -- Manual
+T -- Reports
+T -- EnterPrac
+T -- SubmitPrac
+
+' الإدارة (يمين): عمود حالاتها على اليمين كما في النمط المرجعي
+Login -[hidden]- Process
+Login -[hidden]- Deadline
+Login -- A
+Process -- A
+Transfer -- A
+Deadline -- A
+
+EnterPrac <.[#C9A24A]. Import : <<extend>>
+@enduml

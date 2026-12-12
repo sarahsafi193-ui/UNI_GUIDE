@@ -1,43 +1,85 @@
-' Shared look for all UNI_GUIDE PlantUML diagrams (colors from docs/13-design-system.md)
-skinparam defaultFontName "Segoe UI"
+' النمط المشترك لكل مخططات Uni Guide — بسيط: كحلي + رملي + خلفية فاتحة
 skinparam shadowing false
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
-skinparam ArrowColor #004470
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam defaultFontColor #1B2B45
 skinparam TitleFontSize 18
-skinparam TitleFontColor #002B4A
-skinparam usecase {
-  BackgroundColor #DCE8F3
-  BorderColor #004470
-  FontColor #002B4A
-}
-skinparam usecase<<future>> {
-  BackgroundColor #F4F7FA
-  BorderColor #8A9BAD
-  FontColor #5A6B7D
+skinparam TitleFontColor #1B2B45
+skinparam ArrowColor #3C4F6B
+skinparam ArrowThickness 1.1
+skinparam actorStyle default
+skinparam actor {
+  BorderColor #1B2B45
+  BackgroundColor #FFFFFF
+  FontStyle bold
 }
 skinparam actor<<future>> {
-  BackgroundColor #F4F7FA
-  BorderColor #8A9BAD
-  FontColor #5A6B7D
+  BorderColor #8C99AA
+  FontColor #6B778A
 }
-skinparam actor<<system>> {
-  BackgroundColor #FFF4E0
-  BorderColor #F5A623
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #1B2B45
+  BorderThickness 1.4
+  FontStyle bold
+  StereotypeFontColor #9A7B2F
+}
+skinparam usecase<<key>> {
+  BackgroundColor #F3E6C4
+}
+skinparam usecase<<future>> {
+  BackgroundColor #F4F5F7
+  BorderColor #8C99AA
+  FontColor #6B778A
 }
 skinparam rectangle {
-  BackgroundColor #FFFFFF
-  BorderColor #004470
-  FontColor #004470
+  BackgroundColor #FAF8F4
+  BorderColor #1B2B45
+  BorderThickness 1.6
+  RoundCorner 28
+  FontSize 15
+  FontStyle bold
 }
 skinparam note {
-  BackgroundColor #FFFBF2
-  BorderColor #F5A623
+  BackgroundColor #FFFFFF
+  BorderColor #C9A24A
+  FontSize 11
 }
+skinparam legend {
+  BackgroundColor #FAF8F4
+  BorderColor #E3DCCB
+  FontSize 12
+}
+' جداول ERD وكلاسات: رأس كحلي داكن ونص أبيض
 skinparam class {
   BackgroundColor #FFFFFF
-  BorderColor #004470
-  HeaderBackgroundColor #DCE8F3
-  ArrowColor #004470
+  BorderColor #0F2341
+  BorderThickness 1.4
+  HeaderBackgroundColor #0F2341
+  FontColor #FFFFFF
+  FontStyle bold
+  AttributeFontColor #1B2B45
+  AttributeFontSize 12
+  StereotypeFontColor #E8D7A8
+  ArrowColor #3C4F6B
+  RoundCorner 10
 }
 skinparam classAttributeIconSize 0
+skinparam package {
+  BackgroundColor #FAF8F4
+  BorderColor #C9BFA8
+  FontColor #1B2B45
+}
+' اسم الجدول/الكلاس أبيض على الرأس الكحلي (يجب أن يأتي بعد defaultFontColor)
+skinparam classFontColor #FFFFFF
+skinparam entityFontColor #FFFFFF
+<style>
+classDiagram {
+  class {
+    header {
+      FontColor #FFFFFF
+      FontStyle bold
+    }
+  }
+}
+</style>

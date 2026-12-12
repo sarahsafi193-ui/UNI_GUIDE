@@ -6,7 +6,7 @@ Modes:
   --all                  every diagram of the project → docs/diagrams/exports/all/NN-name.png (git-ignored, no PDF)
 
 Sources for --all:
-  * docs/diagrams/*.puml          (PlantUML; `!include` files are inlined, `skinparam dpi 200` added,
+  * docs/diagrams/*.puml          (PlantUML; `!include` files are inlined, `skinparam dpi 150` added,
                                    lowered automatically when the image would exceed 4096 px and be cropped)
   * docs/diagrams/*.mmd           (Mermaid)
   * ```mermaid blocks in docs/**/*.md (named after the file and the heading above the block)
@@ -40,34 +40,29 @@ OUT = DIAGRAMS / "exports"
 OUT_ALL = OUT / "all"
 PDF_NAME = "UNI_GUIDE-diagrams.pdf"
 KROKI = "https://kroki.io"
-PLANTUML_DPI = 200
+PLANTUML_DPI = 150
 
 # Core package first, in the order the supervisor should read it.
+# Diagrams in docs/diagrams exported by --all before the Markdown mermaid blocks.
 CORE: list[tuple[str, str, str]] = [
-    # (source file in docs/diagrams, output name, page title)
-    ("use-case-diagram.puml", "use-case", "Use Case Diagram — Overview"),
-    ("erd.puml", "erd", "Entity Relationship Diagram (Crow's Foot)"),
-    ("class-diagram.puml", "class-diagram", "Class Diagram — Domain & Repository Layer"),
-    ("sequence-request.mmd", "seq-one-window-request", "Sequence — Submit & Process a One-Window Request"),
-    ("sequence-attendance-qr.mmd", "seq-attendance-qr", "Sequence — QR Attendance"),
-    ("sequence-grades.mmd", "seq-grades", "Sequence — Enter, Approve & Publish Grades"),
-    ("use-case-student.puml", "use-case-student", "Use Cases — Student"),
-    ("use-case-doctor.puml", "use-case-doctor", "Use Cases — Doctor"),
-    ("use-case-teaching-assistant.puml", "use-case-teaching-assistant", "Use Cases — Teaching Assistant"),
-    ("use-case-admin.puml", "use-case-admin", "Use Cases — Admin (future)"),
-    ("erd.mmd", "erd-mermaid", "Entity Relationship Diagram (Mermaid)"),
-    ("state-request.mmd", "state-request", "State Machine — One-Window Request"),
+    (f, n, t) for f, n, t, _ in [
+        ("use-case-student.puml", "use-case-student", "", ""),
+        ("use-case-staff.puml", "use-case-staff", "", ""),
+        ("erd.puml", "erd", "", ""),
+        ("class-diagram.puml", "class-diagram", "", ""),
+    ]
 ]
 
-# The supervisor package: (source in docs/diagrams, output name, page title, short Arabic description).
-# Numbered in this order (max 10). Currently the three core diagrams with Arabic labels (docs/diagrams/ar/).
+# The supervisor package: (source in docs/diagrams, output name, page title, short Arabic description). Max 10.
 ESSENTIAL: list[tuple[str, str, str, str]] = [
-    ("ar/use-case-ar.puml", "use-case", "مخطط حالات الاستخدام (Use Case)",
-     "الطالب والدكتور والمعيد والإدارة (مستقبلي) وحالات الاستخدام داخل حدود النظام، مع علاقات include وextend والتعميم."),
-    ("ar/erd-ar.puml", "erd", "مخطط الكيانات والعلاقات (ERD)",
-     "الكيانات الـ 17 بحقولها ومفاتيحها PK/FK/UK بترميز Crow's Foot، وجداول الربط، والمراجع المنطقية للطلب العام."),
-    ("ar/class-diagram-ar.puml", "class-diagram", "مخطط الكلاسات (Class Diagram)",
-     "كلاسات المجال وعلاقاتها، ونظام الطلبات العام، وطبقة Repository بتطبيقي Mock وApi."),
+    ("use-case-student.puml", "use-case-student", "مخطط حالات الاستخدام — الطالب",
+     "ما يفعله الطالب: الطلبات بنوعيها، تسجيل الحضور بمسح QR، سجل الحضور والعلامات المنشورة."),
+    ("use-case-staff.puml", "use-case-staff", "مخطط حالات الاستخدام — الدكتور والمعيد والإدارة",
+     "الحضور والعلامات للدكتور والمعيد، واعتماد العملي ونشر العلامات، ومهام الإدارة المستقبلية."),
+    ("erd.puml", "erd", "مخطط الكيانات والعلاقات (ERD)",
+     "الجداول الأساسية وحقولها المهمة ومفاتيحها، وتعدد العلاقات بينها."),
+    ("class-diagram.puml", "class-diagram", "مخطط الكلاسات (Class Diagram)",
+     "كلاسات المجال وعلاقاتها، وأنواع الطلب، ونمط Repository بتطبيقي Mock وApi."),
 ]
 
 MERMAID_KINDS = {
